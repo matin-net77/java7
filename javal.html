@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java from zero · جاڤا لە سفرەوە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAEFF7; --surface:#FFFFFF; --surface-2:#F2F5FB; --ink:#111B35; --ink-2:#47547A; --line:#D5DDEC;
+  --sun:#E39A00; --sun-soft:#FFF0C7; --green:#0E7A58; --green-soft:#DDF4EA; --blue:#2851D8; --blue-soft:#E3EAFD;
+  --code-bg:#0E1630; --code-bg-2:#152043; --code-ink:#DCE4FA; --code-dim:#65749C; --code-line:#233058;
+  --k:#FF8DB0; --ty:#7CD8FF; --st:#A2E58F; --nu:#FFC66E; --cm:#7383AD; --fn:#BBAAFF;
+  --hh:56px;
+  --display:'Bricolage Grotesque','Vazirmatn',system-ui,sans-serif;
+  --body:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1220; --surface:#131C31; --surface-2:#18233D; --ink:#E7ECF9; --ink-2:#9BA9CE; --line:#26324F;
+    --sun:#FFB81F; --sun-soft:#3A2E0C; --green:#4FD1A0; --green-soft:#0F3527; --blue:#86A3FF; --blue-soft:#182757;
+    --code-bg:#070C19; --code-bg-2:#0F1731; --code-line:#1E2A4E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#131C31; --surface-2:#18233D; --ink:#E7ECF9; --ink-2:#9BA9CE; --line:#26324F;
+  --sun:#FFB81F; --sun-soft:#3A2E0C; --green:#4FD1A0; --green-soft:#0F3527; --blue:#86A3FF; --blue-soft:#182757;
+  --code-bg:#070C19; --code-bg-2:#0F1731; --code-line:#1E2A4E;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--line);padding:.05em .38em;border-radius:5px;white-space:pre-wrap;unicode-bidi:isolate}
+b{font-weight:700}
+
+/* language switching */
+body[data-lang="en"] .ku{display:none!important}
+body[data-lang="ku"] .en{display:none!important}
+.ku{direction:rtl;text-align:right;font-family:var(--body)}
+.pair{display:grid;grid-template-columns:1fr;gap:.55rem 2rem}
+.pair>.ku{border-top:1px dashed var(--line);padding-top:.55rem}
+body[data-lang="en"] .pair>.ku,body[data-lang="ku"] .pair>.en{display:none}
+body[data-lang="en"] .pair>.ku,body[data-lang="ku"] .pair>.ku{border-top:0;padding-top:0}
+@media (min-width:900px){
+  body[data-lang="both"] .pair{grid-template-columns:1fr 1fr}
+  body[data-lang="both"] .pair>.ku{border-top:0;padding-top:0}
+}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;height:var(--hh);display:flex;align-items:center;gap:.6rem;padding:0 .8rem;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .bar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}
+.top .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.iconbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1.05rem;flex:none}
+.brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);margin-inline-end:auto;min-width:0}
+.brand svg{color:var(--sun);flex:none}
+.brand .txt{display:none;gap:.6rem;align-items:baseline;white-space:nowrap}
+.brand .txt .ku{font-family:var(--body);font-size:.85rem;font-weight:500;color:var(--ink-2)}
+@media (min-width:700px){.brand .txt{display:inline-flex}}
+.seg{display:flex;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:2px;flex:none}
+.seg button{border:0;background:transparent;padding:.28rem .6rem;border-radius:8px;font-size:.8rem;font-weight:500;line-height:1.5;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(88vw,340px);background:var(--surface);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .25s;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) .8rem calc(env(safe-area-inset-bottom,0px) + 1.5rem)}
+body.nav-open .side{transform:none}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(5,9,20,.55);display:none}
+body.nav-open .scrim{display:block}
+.shell.home .side,.shell.home~.scrim,body:has(.shell.home) #menuBtn{display:none}
+.g-title{font-family:var(--display);font-weight:800;font-size:.95rem;margin:1.1rem .4rem .35rem;display:flex;gap:.6rem;align-items:baseline}
+.g-title .ku{font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--ink-2)}
+.li{display:grid;grid-template-columns:1.9rem 1fr 1.2rem;gap:.5rem;align-items:center;padding:.45rem .5rem;border-radius:10px;text-decoration:none;font-size:.9rem;line-height:1.45}
+.li:hover{background:var(--surface-2)}
+.li[aria-current="page"]{background:var(--sun-soft);box-shadow:inset 3px 0 0 var(--sun)}
+.li .n{font-family:var(--display);font-weight:800;color:var(--ink-2);text-align:center}
+.li .t{display:flex;flex-direction:column;min-width:0}
+.li .t .ku{font-size:.82rem;color:var(--ink-2)}
+.ok{width:1.15rem;height:1.15rem;border-radius:50%;border:1.5px solid var(--line);font-size:.7rem;display:grid;place-items:center;color:transparent;flex:none}
+.ok.on{background:var(--green);border-color:var(--green);color:#fff}
+@media (min-width:1000px){
+  .shell:not(.home){grid-template-columns:320px minmax(0,1fr)}
+  .shell:not(.home) .side{position:sticky;z-index:1;top:calc(env(safe-area-inset-top,0px) + var(--hh));height:calc(100dvh - var(--hh) - env(safe-area-inset-top,0px));transform:none;padding-top:.6rem;width:auto}
+  #menuBtn{display:none}
+  .scrim{display:none!important}
+}
+.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1rem 5rem}
+@media (min-width:700px){.wrap{padding:2.2rem 2rem 6rem}}
+
+/* buttons */
+.btn{display:inline-flex;gap:.6rem;align-items:baseline;flex-wrap:wrap;justify-content:center;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:.6rem 1.15rem;border-radius:12px;font-weight:700;text-decoration:none;line-height:1.5}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.done{background:var(--green);border-color:var(--green);color:#fff}
+.btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+
+/* hero */
+.hero{position:relative;padding-bottom:1rem;overflow:hidden}
+.sunbig{position:absolute;top:-1.5rem;right:-3.5rem;color:var(--sun);opacity:.2;pointer-events:none;z-index:0}
+.hero>*:not(.sunbig){position:relative;z-index:1}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.06;margin:0 0 1rem;letter-spacing:-.02em}
+.hero .ku h1{font-family:var(--body);line-height:1.35;letter-spacing:0;font-size:clamp(1.9rem,5.4vw,3.3rem)}
+.lead{color:var(--ink-2);font-size:1.05rem;margin:0}
+.cta{margin:1.6rem 0 2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.toc{margin-top:2.6rem}
+h2.sec{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.3;margin:2.4rem 0 .9rem;letter-spacing:-.01em}
+h2.sec .ku{font-family:var(--body);font-size:1.1rem;font-weight:700;color:var(--ink-2)}
+.toc-row{display:grid;grid-template-columns:2.6rem 1fr auto 1.4rem;gap:.8rem;align-items:center;padding:.85rem .3rem;border-bottom:1px solid var(--line);text-decoration:none}
+.toc-row:hover{background:var(--surface)}
+.tn{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--sun);text-align:center}
+.tt{display:flex;flex-direction:column;line-height:1.5}
+.tt .en{font-weight:600}.tt .ku{color:var(--ink-2);font-size:.92rem}
+.tm{font-size:.82rem;color:var(--ink-2);white-space:nowrap}
+body[data-lang="both"] .tt{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:700px){body[data-lang="both"] .tt{grid-template-columns:1fr 1fr;gap:1.4rem}}
+
+/* lesson header */
+.lh{margin-bottom:1.6rem}
+.meta{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem;font-size:.85rem;color:var(--ink-2)}
+.pill{display:inline-flex;gap:.4rem;padding:.12rem .7rem;border-radius:99px;font-weight:700;font-size:.8rem}
+.lv0{background:var(--green-soft);color:var(--green)}.lv1{background:var(--blue-soft);color:var(--blue)}.lv2{background:var(--sun-soft);color:var(--sun)}
+.lh h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:0;letter-spacing:-.02em}
+.lh h1 .ku{font-family:var(--body);letter-spacing:0;line-height:1.4;font-size:clamp(1.7rem,4.6vw,2.7rem)}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.idea .pair{font-size:1.02rem}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.9rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.cmd{margin-top:.6rem;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:.7rem 1rem;font-family:var(--mono);font-size:.88rem;direction:ltr;text-align:left;overflow-x:auto}
+.cmd div::before{content:"$ ";color:var(--sun)}
+
+/* table */
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr;gap:.15rem 1.4rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .term{font-family:var(--mono);font-weight:500;color:var(--blue)}
+@media (min-width:900px){
+  body[data-lang="both"] .tr{grid-template-columns:8rem 1fr 1fr}
+  body:not([data-lang="both"]) .tr{grid-template-columns:8rem 1fr}
+}
+
+/* IDE window */
+.ide{margin:1rem 0 1.6rem;background:var(--code-bg);border:1px solid var(--code-line);border-radius:14px;overflow:hidden;color:var(--code-ink)}
+.ide-bar{display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;border-bottom:1px solid var(--code-line);background:var(--code-bg-2)}
+.dots{display:flex;gap:.35rem}.dots i{width:.65rem;height:.65rem;border-radius:50%;background:#FF6B7F}.dots i:nth-child(2){background:#FFC24A}.dots i:nth-child(3){background:#4ED6A0}
+.fname{font-family:var(--mono);font-size:.8rem;color:var(--code-dim);margin-inline-start:.4rem;margin-inline-end:auto}
+.copy{border:1px solid var(--code-line);background:transparent;color:var(--code-ink);border-radius:8px;padding:.15rem .7rem;font-size:.78rem;display:inline-flex;gap:.4rem;line-height:1.6}
+.copy:hover{border-color:var(--sun)}
+.row+.row{border-top:1px solid var(--code-line)}
+.code{overflow-x:auto;padding:.55rem 0 .5rem;direction:ltr;text-align:left;font-family:var(--mono);font-size:.84rem;line-height:1.65}
+@media (max-width:520px){.code{font-size:.78rem}}
+.cl{display:flex;min-width:max-content}
+.no{width:2.6rem;flex:none;text-align:right;padding-right:.9rem;color:var(--code-dim);user-select:none}
+.src{white-space:pre;padding-right:1rem}
+.note{background:var(--code-bg-2);border-left:3px solid var(--sun);padding:.7rem 1rem .8rem;font-size:.92rem;line-height:1.75;color:var(--code-ink)}
+.note code{background:rgba(255,255,255,.08);border-color:transparent;color:#FFD98A}
+.note .pair>.ku,.note.pair>.ku{border-top-color:var(--code-line)}
+.tk-k{color:var(--k)}.tk-t{color:var(--ty)}.tk-s{color:var(--st)}.tk-n{color:var(--nu)}.tk-c{color:var(--cm);font-style:italic}.tk-f{color:var(--fn)}.tk-a{color:var(--nu)}
+.term{border-top:1px solid var(--code-line);padding:.6rem 1rem .8rem;background:#050914}
+.term-h{display:flex;gap:.6rem;align-items:baseline;font-size:.78rem;color:var(--code-dim);margin-bottom:.3rem}
+.term pre{margin:0;font-family:var(--mono);font-size:.84rem;line-height:1.6;color:#C9F5D8;white-space:pre-wrap;direction:ltr;text-align:left}
+.inmain{font-size:.88rem;color:var(--ink-2);margin:0 0 -.4rem}
+.extitle{font-family:var(--display);font-weight:800;font-size:1.05rem;margin:1.6rem 0 -.2rem;display:flex;gap:.7rem;flex-wrap:wrap;align-items:baseline}
+.extitle .ku{font-family:var(--body);font-size:.95rem;color:var(--ink-2)}
+
+/* small fixes */
+.meta>span{display:inline-flex;gap:.5rem}
+.lh h1.pair>.ku{border-top:0;padding-top:0}
+.row.blank{border-top:0}
+.row.blank .code{padding:.1rem 0}
+.inmain .pair{gap:.1rem 2rem}
+.inmain .pair>.ku{border-top:0;padding-top:0}
+@media (max-width:999px){
+  .side{visibility:hidden;transition:transform .25s,visibility 0s .25s}
+  body.nav-open .side{visibility:visible;transition:transform .25s}
+}
+/* points */
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.pts li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:.7rem 1rem}
+
+/* lab */
+.lab{margin-top:2.6rem;border:2px dashed var(--sun);border-radius:18px;padding:1.1rem 1rem 1.3rem;background:var(--surface)}
+@media (min-width:700px){.lab{padding:1.4rem 1.6rem 1.6rem}}
+.lab h2.sec{margin-top:0}
+.labtitle{font-weight:700;margin-bottom:.8rem}
+.task{display:grid;grid-template-columns:1.6rem 1fr;gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task .box{width:1.5rem;height:1.5rem;border-radius:7px;border:2px solid var(--ink-2);display:grid;place-items:center;color:transparent;font-size:.9rem;margin-top:.15rem}
+.task input:checked+.box{background:var(--green);border-color:var(--green);color:#fff}
+.task input:focus-visible+.box{outline:3px solid var(--sun);outline-offset:2px}
+details.dt{margin-top:1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+details.dt>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;display:flex;gap:.7rem;flex-wrap:wrap;align-items:baseline;list-style:none}
+details.dt>summary::-webkit-details-marker{display:none}
+details.dt>summary::before{content:"+";font-weight:800;color:var(--sun);width:1rem}
+details.dt[open]>summary::before{content:"–"}
+details.dt>.in{padding:0 1rem 1rem}
+details.dt .ide{margin-bottom:0}
+.tryfirst{color:var(--ink-2);font-size:.95rem;margin:0 0 .6rem}
+
+/* footer nav */
+.foot{margin-top:2.6rem;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.foot .btn{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips span.c{display:inline-flex;gap:.6rem;align-items:baseline;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.3rem .95rem;font-size:.9rem}
+.chips .c .ku{color:var(--ink-2)}
+/* login */
+body.locked .top,body.locked .shell{display:none}
+.login{display:none;min-height:100dvh;align-items:center;justify-content:center;padding:1.2rem}
+body.locked .login{display:flex}
+.lcard{width:min(100%,420px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.4rem;text-align:center}
+.lcard .lg{color:var(--sun);display:flex;justify-content:center;margin-bottom:.6rem}
+.lcard h1{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.3;margin:0 0 .4rem}
+.lcard p{color:var(--ink-2);margin:0 0 .6rem;font-size:.95rem}
+.lcard input{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;direction:ltr;text-align:left;margin:.6rem 0 .3rem}
+.lcard .btn{width:100%}
+.lerr{color:#D6336C;font-size:.88rem;min-height:1.5rem;margin-bottom:.4rem}
+</style>
+</head>
+<body data-lang="both" class="locked">
+<section class="login" id="login">
+  <form class="lcard" id="loginForm" novalidate>
+    <div class="lg" id="loginLogo"></div>
+    <h1>سڵاو بەخێر بێیت بۆ وێبسایتی (متین شمال بکر ) هیوادارم سوود لە وانەکان ببینن بۆ قوتابیان و ئەو دیڤەلۆپەرانەی کە پێویستیان بە زمانی جاڤایە </h1>
+    <h1><span class="en">Sign in to continue</span><span class="ku" dir="rtl" lang="ckb">بچۆ ژوورەوە بۆ بەردەوامبوون</span></h1>
+    <p><span class="en">Enter your email or Apple ID.</span><span class="ku" dir="rtl" lang="ckb">ئیمەیڵ یان Apple IDەکەت بنووسە.</span></p>
+    <input id="loginId" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-label="Email or Apple ID">
+    <div class="lerr" id="loginErr" role="alert"></div>
+    <button class="btn pri" type="submit"><span class="en">Sign in</span><span class="ku" dir="rtl" lang="ckb">چوونەژوورەوە</span></button>
+  </form>
+</section>
+<header class="top">
+  <button class="iconbtn" id="menuBtn" aria-label="Lessons · وانەکان">☰</button>
+  <a class="brand" href="#/" aria-label="Java from zero"><span id="logo"></span><span class="txt"><span class="en">Java from zero</span><span class="ku" dir="rtl" lang="ckb">جاڤا لە سفرەوە</span></span></a>
+  <div class="seg" role="group" aria-label="Language · زمان">
+    <button data-l="both">EN + کوردی</button><button data-l="en">EN</button><button data-l="ku">کوردی</button>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Theme · ڕووکار">◐</button>
+  <button class="iconbtn" id="logoutBtn" aria-label="Sign out · دەرچوون" title="Sign out · دەرچوون">⎋</button>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<div class="shell" id="shell">
+  <nav class="side" id="side" aria-label="Lessons"></nav>
+  <main id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script>
+const LESSONS=[];
+const L=o=>LESSONS.push(o);
+const B=(en,ku)=>({en,ku});
+
+/* ───────── 1. HELLO WORLD ───────── */
+L({
+ id:'hello', lvl:0, min:20, en:'Your first program', ku:'یەکەم پرۆگرامت',
+ idea:B(
+  `Java is a programming language used to build Android apps, websites, banking systems and games. You write code in a text file, the **compiler** turns it into bytecode, and the **JVM** (Java Virtual Machine) runs it on any computer. That is why people say: write once, run anywhere.`,
+  `جاڤا زمانێکی پڕۆگرامسازییە بۆ دروستکردنی ئەپی ئەندرۆید، ماڵپەڕ، سیستەمی بانکی و یاری. کۆدەکە لە فایلێکی نووسین دەنووسیت، **کۆمپایلەر** (compiler) دەیکات بە bytecode، و **JVM** (ماشینی خەیاڵی جاڤا) لەسەر هەر کۆمپیوتەرێک جێبەجێی دەکات. بۆیە دەڵێن: یەکجار بنووسە، لە هەموو شوێنێک کاربکات.`),
+ steps:{title:B('Set up in 4 steps','ئامادەکاری لە 4 هەنگاودا'),items:[
+  {en:`Install the **JDK** (Java Development Kit), version 17 or newer, from adoptium.net.`,ku:`**JDK** (کەرەستەی گەشەپێدانی جاڤا) دابگرە، وەشانی 17 یان نوێتر، لە adoptium.net.`},
+  {en:`Install a code editor such as IntelliJ IDEA Community or VS Code.`,ku:`دەستکاریکەرێکی کۆد دابمەزرێنە وەک IntelliJ IDEA Community یان VS Code.`},
+  {en:`Create a file named [[Main.java]] and type the program below. The file name must match the class name.`,ku:`فایلێک بە ناوی [[Main.java]] دروست بکە و پرۆگرامەکەی خوارەوە بنووسە. ناوی فایلەکە دەبێت وەک ناوی کڵاسەکە بێت.`},
+  {en:`Open a terminal in that folder. First compile, then run:`,ku:`تێرمیناڵ لە هەمان بوخچە بکەرەوە. سەرەتا کۆمپایل بکە، پاشان جێبەجێی بکە:`,cmd:`javac Main.java\njava Main`}
+ ]},
+ ex:[
+  {title:B('Hello, World!','Hello, World!'),inMain:false,out:`Hello, World!`,rows:[
+   [`public class Main {`,
+    `Creates a **class** named [[Main]]. In Java all code lives inside classes. [[public]] means other code can see it.`,
+    `کڵاسێک (class) بە ناوی [[Main]] دروست دەکات. لە جاڤا هەموو کۆدەکان لە ناو کڵاسدان. [[public]] واتە هەموو کۆدەکانی تر دەتوانن ببینن.`],
+   [`    public static void main(String[] args) {`,
+    `The **main method**: Java always starts running here. [[static]] lets Java call it without creating an object, [[void]] means it returns nothing, and [[String[] args]] holds extra input from the command line.`,
+    `میسۆدی **main**: جاڤا هەمیشە لێرەوە دەست بە جێبەجێکردن دەکات. [[static]] وا دەکات جاڤا بەبێ دروستکردنی ئۆبجێکت بانگی بکات، [[void]] واتە هیچ ناگەڕێنێتەوە، و [[String[] args]] زانیاری زیادەی دێڕی فەرمان هەڵدەگرێت.`],
+   [`        System.out.println("Hello, World!");`,
+    `Prints the text between the quotes to the screen and moves to a new line. Every statement ends with a semicolon [[;]].`,
+    `ئەو نووسینەی نێوان دوو کەوانەکە لەسەر شاشە دەنووسێت و دەچێتە دێڕی نوێ. هەموو فەرمانێک بە [[;]] کۆتایی دێت.`],
+   [`    }`,`Closes the main method.`,`میسۆدی main دادەخات.`],
+   [`}`,`Closes the class. Every [[{]] needs a matching [[}]].`,`کڵاسەکە دادەخات. هەر [[{]] پێویستی بە [[}]] هەیە.`]
+  ]},
+  {title:B('print, println and comments','print و println و کۆمێنت'),inMain:true,out:`Java is fun!\nLine 1\nLine 2`,rows:[
+   [`// This line is a comment`,`A comment is a note for humans. Java ignores it.`,`کۆمێنت تێبینییە بۆ مرۆڤ. جاڤا فەرامۆشی دەکات.`],
+   [`System.out.print("Java ");`,`[[print]] writes text and stays on the same line.`,`[[print]] نووسین دەنووسێت و لەسەر هەمان دێڕ دەمێنێتەوە.`],
+   [`System.out.println("is fun!");`,`[[println]] writes text, then jumps to the next line.`,`[[println]] نووسین دەنووسێت و پاشان دەچێتە دێڕی نوێ.`],
+   [`System.out.println("Line 1\\nLine 2");`,`Inside a string, [[\\n]] means "new line", so this prints two lines.`,`لەناو نووسین، [[\\n]] واتە «دێڕی نوێ»، بۆیە دوو دێڕ چاپ دەکات.`]
+  ]}
+ ],
+ pts:[
+  B(`Java is case-sensitive: [[Main]] and [[main]] are different things.`,`جاڤا هەستیارە بە پیتی گەورە و بچووک: [[Main]] و [[main]] دوو شتی جیاوازن.`),
+  B(`Every statement ends with [[;]] and every [[{]] has a matching [[}]].`,`هەموو فەرمانێک بە [[;]] کۆتایی دێت و هەر [[{]] یەک [[}]]ی هەیە.`),
+  B(`The file name must equal the public class name: [[Main]] lives in [[Main.java]].`,`ناوی فایلەکە دەبێت وەک ناوی کڵاسی public بێت: [[Main]] لە [[Main.java]] دایە.`)
+ ],
+ lab:{title:B('Introduce yourself with code','خۆت بە کۆد بناسێنە'),
+  tasks:[
+   B(`Create [[Main.java]], compile it and run it. Print your name.`,`[[Main.java]] دروست بکە، کۆمپایلی بکە و جێبەجێی بکە. ناوی خۆت چاپ بکە.`),
+   B(`Print your city and your favourite food on two separate lines.`,`شارەکەت و خواردنە دڵخوازەکەت لە دوو دێڕی جیاواز چاپ بکە.`),
+   B(`Use [[print]] twice so that "I love " and "Java" appear on the same line.`,`دوو جار [[print]] بەکاربهێنە تا "I love " و "Java" لەسەر هەمان دێڕ دەرکەون.`)
+  ],
+  hint:B(`Use one [[System.out.println("...");]] per line you want on the screen.`,`بۆ هەر دێڕێک کە دەتەوێت لەسەر شاشە دەرکەوێت، یەک [[System.out.println("...");]] بەکاربهێنە.`),
+  sol:{inMain:true,top:[],code:`System.out.println("My name is Aram");
+System.out.println("City: Sulaymaniyah");
+System.out.println("Food: Dolma");
+System.out.print("I love ");
+System.out.println("Java");`}}
+});
+
+/* ───────── 2. VARIABLES ───────── */
+L({
+ id:'vars', lvl:0, min:25, en:'Variables and data types', ku:'گۆڕاو و جۆرەکانی داتا',
+ idea:B(
+  `A **variable** is a named box in memory that stores a value. Java is **strongly typed**: when you create the box, you must say what kind of value it will hold.`,
+  `**گۆڕاو** (variable) سندوقێکە لە بیرگەدا و ناوێکی هەیە و بەهایەک هەڵدەگرێت. جاڤا **جۆر دیاری دەکات** (strongly typed): کاتێک سندوقەکە دروست دەکەیت دەبێت بڵێیت چ جۆرە بەهایەک هەڵدەگرێت.`),
+ table:{title:B('The main types','جۆرە سەرەکییەکان'),rows:[
+  [`int`,`Whole numbers such as [[25]]`,`ژمارەی تەواو وەک [[25]]`],
+  [`double`,`Decimal numbers such as [[9.99]]`,`ژمارەی دەیی وەک [[9.99]]`],
+  [`boolean`,`Only [[true]] or [[false]]`,`تەنها [[true]] یان [[false]] (دروست یان هەڵە)`],
+  [`char`,`One character such as [['A']]`,`تەنها یەک پیت وەک [['A']]`],
+  [`String`,`Text such as [["Aram"]]`,`نووسین (تێکست) وەک [["Aram"]]`],
+  [`long`,`Very large whole numbers`,`ژمارەی تەواوی زۆر گەورە`]
+ ]},
+ ex:[{title:B('Creating and changing variables','دروستکردن و گۆڕینی گۆڕاو'),inMain:true,out:`Aram is 20\n21`,rows:[
+  [`int age = 20;`,`Creates a variable named [[age]] of type [[int]] and stores 20 in it. The [[=]] sign means "store", not "equals".`,`گۆڕاوێک بە ناوی [[age]] لە جۆری [[int]] دروست دەکات و 20ی تێدا هەڵدەگرێت. نیشانەی [[=]] واتە «هەڵبگرە»، نەک «یەکسانە».`],
+  [`double price = 9.99;`,`A decimal number.`,`ژمارەیەکی دەیی.`],
+  [`char grade = 'A';`,`One character, written in single quotes.`,`یەک پیت، لەنێو تاکە کەوانە دەنووسرێت.`],
+  [`boolean isStudent = true;`,`Only true or false. Perfect for yes/no questions.`,`تەنها true یان false. بۆ پرسیاری بەڵێ/نەخێر باشە.`],
+  [`String name = "Aram";`,`Text goes in double quotes. [[String]] starts with a capital S because it is a class, not a primitive type.`,`نووسین لەنێو دوو کەوانەی جووت دادەنرێت. [[String]] بە S ی گەورە دەست پێدەکات چونکە کڵاسە نەک جۆری سەرەتایی.`],
+  [`System.out.println(name + " is " + age);`,`[[+]] joins pieces of text together. It prints: Aram is 20.`,`[[+]] نووسینەکان پێکەوە دەلکێنێت. دەنووسێت: Aram is 20.`],
+  [`age = 21;`,`Changes the stored value. No type is needed the second time.`,`بەهاکە دەگۆڕێت. جاری دووەم پێویست بە نووسینی جۆر ناکات.`],
+  [`final double PI = 3.14159;`,`[[final]] makes a constant: it can never change. Constants are written in UPPER_CASE.`,`[[final]] دەیکات بە نەگۆڕ (constant): هەرگیز ناگۆڕدرێت. نەگۆڕەکان بە پیتی گەورە دەنووسرێن.`],
+  [`var city = "Erbil";`,`[[var]] lets Java guess the type from the value (Java 10+).`,`[[var]] وا دەکات جاڤا جۆرەکە لە بەهاکەوە بزانێت (Java 10+).`],
+  [`System.out.println(age);`,`Prints the new value: 21.`,`بەهای نوێ چاپ دەکات: 21.`]
+ ]}],
+ pts:[
+  B(`Names start with a letter, have no spaces, and use camelCase: [[studentAge]].`,`ناو بە پیت دەست پێدەکات، بۆشایی نییە، و شێوازی camelCase بەکاردێت: [[studentAge]].`),
+  B(`Types must match: [[int x = "hi";]] is an error.`,`جۆرەکان دەبێت وەک یەک بن: [[int x = "hi";]] هەڵەیە.`)
+ ],
+ lab:{title:B('Build a student card','کارتی خوێندکار دروست بکە'),
+  tasks:[
+   B(`Create variables for a name ([[String]]), age ([[int]]), GPA ([[double]]) and active status ([[boolean]]).`,`گۆڕاو دروست بکە بۆ ناو ([[String]])، تەمەن ([[int]])، تێکڕای نمرە ([[double]]) و چالاکی ([[boolean]]).`),
+   B(`Print each value on its own line with a label, like "Age: 19".`,`هەر بەهایەک لە دێڕێکی جیاواز چاپ بکە لەگەڵ ناونیشان، وەک "Age: 19".`),
+   B(`Add a constant [[SCHOOL]] and print it too.`,`نەگۆڕێک بە ناوی [[SCHOOL]] زیاد بکە و ئەویش چاپ بکە.`)
+  ],
+  hint:B(`Join a label and a value with [[+]]: [[System.out.println("Age: " + age);]]`,`ناونیشان و بەها بە [[+]] پێکەوە بلکێنە: [[System.out.println("Age: " + age);]]`),
+  sol:{inMain:true,top:[],code:`String name = "Shilan";
+int age = 19;
+double gpa = 3.7;
+boolean isActive = true;
+final String SCHOOL = "Kurdistan University";
+System.out.println("Name: " + name);
+System.out.println("Age: " + age);
+System.out.println("GPA: " + gpa);
+System.out.println("Active: " + isActive);
+System.out.println("School: " + SCHOOL);`}}
+});
+
+/* ───────── 3. OPERATORS ───────── */
+L({
+ id:'ops', lvl:0, min:25, en:'Operators', ku:'کارپێکەرەکان (Operators)',
+ idea:B(
+  `Operators do work on values: math, comparing, and combining conditions. Comparisons and logic always produce a [[boolean]] answer.`,
+  `کارپێکەرەکان کار لەسەر بەهاکان دەکەن: بیرکاری، بەراوردکردن، و تێکەڵکردنی مەرجەکان. بەراوردکردن و لۆژیک هەمیشە وەڵامی [[boolean]] دەدەنەوە.`),
+ ex:[
+  {title:B('Arithmetic','بیرکاری'),inMain:true,out:`13\n7\n30\n3\n1`,rows:[
+   [`int a = 10;\nint b = 3;`,`Two [[int]] variables to experiment with.`,`دوو گۆڕاوی [[int]] بۆ تاقیکردنەوە.`],
+   [`System.out.println(a + b);`,`Addition: 13.`,`کۆکردنەوە: 13.`],
+   [`System.out.println(a - b);`,`Subtraction: 7.`,`دەرکردن: 7.`],
+   [`System.out.println(a * b);`,`Multiplication: 30.`,`لێکدان: 30.`],
+   [`System.out.println(a / b);`,`Division of two [[int]]s gives an [[int]]: 3. The decimal part is dropped.`,`دابەشکردنی دوو [[int]] ژمارەی تەواو دەدات: 3. بەشی دەیی لادەبرێت.`],
+   [`System.out.println(a % b);`,`Modulus: the remainder, 1. Handy for testing even/odd.`,`ماوە (remainder): 1. بۆ زانینی جووت/تاک سوودبەخشە.`],
+   [`double d = 10 / 4.0;`,`If one side is a decimal, the result is a decimal: 2.5.`,`ئەگەر یەکێک لە دوو لا دەیی بێت، ئەنجامەکە دەیی دەبێت: 2.5.`],
+   [`a++;`,`Adds 1 to [[a]] (10 becomes 11). [[a--]] subtracts 1.`,`یەک زیاد دەکات بۆ [[a]] (10 دەبێتە 11). [[a--]] یەک کەم دەکات.`],
+   [`a += 5;`,`Shortcut for [[a = a + 5]]. Now a is 16.`,`کورتکراوەی [[a = a + 5]]. ئێستا a دەبێتە 16.`]
+  ]},
+  {title:B('Comparison and logic','بەراوردکردن و لۆژیک'),inMain:true,out:`true\ntrue\nfalse\ntrue\nfalse`,rows:[
+   [`int age = 20;\nboolean adult = age >= 18;`,`Comparison operators ([[>]] [[<]] [[>=]] [[<=]] [[==]] [[!=]]) always give true or false. Here: true.`,`کارپێکەرەکانی بەراوردکردن ([[>]] [[<]] [[>=]] [[<=]] [[==]] [[!=]]) هەمیشە true یان false دەدەنەوە. لێرە: true.`],
+   [`boolean student = true;`,`Another boolean to combine.`,`boolean ێکی تر بۆ تێکەڵکردن.`],
+   [`System.out.println(adult && student);`,`[[&&]] is AND: true only if both sides are true. Result: true.`,`[[&&]] واتە AND: تەنها کاتێک true ە کە هەردوو لا true بن. ئەنجام: true.`],
+   [`System.out.println(adult || false);`,`[[||]] is OR: true if at least one side is true. Result: true.`,`[[||]] واتە OR: ئەگەر بەلایەنی کەمەوە یەک لا true بێت، true ە. ئەنجام: true.`],
+   [`System.out.println(!student);`,`[[!]] is NOT: it flips true to false. Result: false.`,`[[!]] واتە NOT: true دەکات بە false. ئەنجام: false.`],
+   [`System.out.println(age == 20);`,`One [[=]] stores, two [[==]] compare. Result: true.`,`یەک [[=]] هەڵدەگرێت، دوو [[==]] بەراورد دەکات. ئەنجام: true.`],
+   [`System.out.println(age != 20);`,`[[!=]] means "not equal". Result: false.`,`[[!=]] واتە «یەکسان نییە». ئەنجام: false.`]
+  ]}
+ ],
+ pts:[
+  B(`Integer division drops decimals: [[7 / 2]] is [[3]], but [[7 / 2.0]] is [[3.5]].`,`دابەشکردنی ژمارەی تەواو بەشی دەیی لادەبات: [[7 / 2]] دەبێتە [[3]]، بەڵام [[7 / 2.0]] دەبێتە [[3.5]].`),
+  B(`For numbers use [[==]]. For text use [[.equals()]] (you will see why in lesson 8).`,`بۆ ژمارە [[==]] بەکاربهێنە. بۆ نووسین [[.equals()]] بەکاربهێنە (لە وانەی 8 دەبینیت بۆچی).`)
+ ],
+ lab:{title:B('Mini calculator','ژمێرەری بچووک'),
+  tasks:[
+   B(`Create two [[double]]s, [[x = 12]] and [[y = 5]]. Print their sum, difference, product and quotient.`,`دوو [[double]] دروست بکە، [[x = 12]] و [[y = 5]]. کۆ، جیاوازی، لێکدان و دابەشکردنیان چاپ بکە.`),
+   B(`Print whether a number [[n]] is even using [[%]].`,`بە بەکارهێنانی [[%]] چاپ بکە کە ژمارەی [[n]] جووتە یان نا.`),
+   B(`Print whether someone can drive: age at least 18 AND has passed the test.`,`چاپ بکە کە کەسێک دەتوانێت شۆفێری بکات: تەمەنی 18 یان زیاتر و تاقیکردنەوەکەی تێپەڕاندبێت.`)
+  ],
+  hint:B(`Put math in brackets when joining with text: [["Sum: " + (x + y)]]`,`کاتێک لەگەڵ نووسین دەیلکێنیت، بیرکارییەکە لەنێو کەوانە دابنێ: [["Sum: " + (x + y)]]`),
+  sol:{inMain:true,top:[],code:`double x = 12;
+double y = 5;
+System.out.println("Sum: " + (x + y));
+System.out.println("Difference: " + (x - y));
+System.out.println("Product: " + (x * y));
+System.out.println("Quotient: " + (x / y));
+int n = 42;
+System.out.println("Even? " + (n % 2 == 0));
+int age = 20;
+boolean hasPassedTest = true;
+System.out.println("Can drive? " + (age >= 18 && hasPassedTest));`}}
+});
+
+/* ───────── 4. INPUT ───────── */
+L({
+ id:'input', lvl:0, min:25, en:'Reading user input', ku:'وەرگرتنی زانیاری لە بەکارهێنەر',
+ idea:B(
+  `Real programs talk to people. The [[Scanner]] class reads what the user types on the keyboard. Your program asks, waits, and then uses the answer.`,
+  `پرۆگرامی ڕاستەقینە لەگەڵ خەڵک قسە دەکات. کڵاسی [[Scanner]] ئەو شتانە دەخوێنێتەوە کە بەکارهێنەر لە کیبۆرد دەینووسێت. پرۆگرامەکەت دەپرسێت، چاوەڕێ دەکات، پاشان وەڵامەکە بەکاردێنێت.`),
+ ex:[{title:B('Ask a name and an age','ناو و تەمەن بپرسە'),inMain:true,out:`Your name: Aram\nYour age: 20\nNext year: 21`,rows:[
+  [`import java.util.Scanner;`,`Brings the [[Scanner]] class from Java's [[java.util]] package into your file. Imports go at the very top.`,`کڵاسی [[Scanner]] لە پاکێجی [[java.util]]ی جاڤاوە دەهێنێتە ناو فایلەکەت. [[import]]ەکان لە سەرەوەی فایلەکە دادەنرێن.`,'top'],
+  [`Scanner input = new Scanner(System.in);`,`Creates a Scanner object that reads from the keyboard ([[System.in]]). [[new]] builds a new object.`,`ئۆبجێکتێکی Scanner دروست دەکات کە لە کیبۆرد ([[System.in]]) دەخوێنێتەوە. [[new]] ئۆبجێکتێکی نوێ دروست دەکات.`],
+  [`System.out.print("Your name: ");`,`A prompt that tells the user what to type. We use [[print]] so the cursor stays on the same line.`,`پرسیارێکە کە بە بەکارهێنەر دەڵێت چی بنووسێت. [[print]] بەکاردێنین تا نیشانەکە لەسەر هەمان دێڕ بمێنێتەوە.`],
+  [`String name = input.nextLine();`,`Waits until the user types a line and presses Enter, then stores it as a [[String]].`,`چاوەڕێ دەکات تا بەکارهێنەر دێڕێک بنووسێت و Enter بکات، پاشان وەک [[String]] هەڵیدەگرێت.`],
+  [`System.out.print("Your age: ");`,`Second prompt.`,`پرسیاری دووەم.`],
+  [`int age = input.nextInt();`,`Reads a whole number. Other readers: [[nextDouble()]], [[nextBoolean()]].`,`ژمارەیەکی تەواو دەخوێنێتەوە. خوێنەرەکانی تر: [[nextDouble()]]، [[nextBoolean()]].`],
+  [`System.out.println("Next year: " + (age + 1));`,`Uses the typed value in a calculation. The user typed 20, so it prints 21.`,`ئەو بەهایەی بەکارهێنەر نووسیویەتی لە ژماردندا بەکاردێنێت. بەکارهێنەر 20ی نووسی، بۆیە 21 چاپ دەکات.`],
+  [`input.close();`,`Releases the keyboard when you are finished. A good habit.`,`کاتێک تەواو بوویت کیبۆرد ئازاد دەکات. خووێکی باشە.`]
+ ]}],
+ pts:[
+  B(`After [[nextInt()]] the Enter key is still waiting. Call [[input.nextLine()]] once to clear it before reading another line of text.`,`دوای [[nextInt()]] کلیلی Enter هێشتا ماوە. پێش خوێندنەوەی دێڕێکی تر، یەک جار [[input.nextLine()]] بانگ بکە بۆ پاککردنەوەی.`),
+  B(`If the user types letters when you call [[nextInt()]], Java throws an exception. You will learn to handle that in lesson 12.`,`ئەگەر بەکارهێنەر پیت بنووسێت کاتێک [[nextInt()]] بانگ دەکەیت، جاڤا ئێکسێپشن فڕێ دەدات. لە وانەی 12 فێردەبیت چۆن چارەسەری بکەیت.`)
+ ],
+ lab:{title:B('Talk to your program','لەگەڵ پرۆگرامەکەت قسە بکە'),
+  tasks:[
+   B(`Ask for the user's name and birth year, then print: "Hello NAME, you are N years old."`,`ناوی بەکارهێنەر و ساڵی لەدایکبوونی بپرسە، پاشان چاپ بکە: "Hello NAME, you are N years old."`),
+   B(`Ask for two decimal numbers and print their average.`,`دوو ژمارەی دەیی بپرسە و تێکڕاکەیان چاپ بکە.`)
+  ],
+  hint:B(`Age = current year minus birth year. Average = (n1 + n2) / 2, with brackets!`,`تەمەن = ساڵی ئێستا کەم ساڵی لەدایکبوون. تێکڕا = (n1 + n2) / 2، بە کەوانەوە!`),
+  sol:{inMain:true,top:[`import java.util.Scanner;`],code:`Scanner input = new Scanner(System.in);
+System.out.print("Name: ");
+String name = input.nextLine();
+System.out.print("Birth year: ");
+int year = input.nextInt();
+int age = 2026 - year;
+System.out.println("Hello " + name + ", you are " + age + " years old.");
+System.out.print("Number 1: ");
+double n1 = input.nextDouble();
+System.out.print("Number 2: ");
+double n2 = input.nextDouble();
+System.out.println("Average: " + (n1 + n2) / 2);
+input.close();`}}
+});
+
+/* ───────── 5. CONDITIONS ───────── */
+L({
+ id:'cond', lvl:0, min:30, en:'Making decisions: if and switch', ku:'بڕیاردان: if و switch',
+ idea:B(
+  `Programs must choose. An [[if]] statement runs a block of code only when its condition is true. Think of a traffic light: if green, go; else if yellow, slow down; else stop.`,
+  `پرۆگرام دەبێت هەڵبژێرێت. فەرمانی [[if]] بلۆکێکی کۆد تەنها کاتێک جێبەجێ دەکات کە مەرجەکەی true بێت. وەک ڕۆشنایی ترافیک: ئەگەر سەوز بوو بڕۆ؛ ئەگەر زەرد بوو هێواش ببەرەوە؛ ئەگەرنا بوەستە.`),
+ ex:[
+  {title:B('if / else if / else','if / else if / else'),inMain:true,out:`Good`,rows:[
+   [`int score = 78;`,`The value we will test.`,`ئەو بەهایەی تاقی دەکەینەوە.`],
+   [`if (score >= 90) {\n    System.out.println("Excellent");`,`Checks the condition in brackets. If it is true, the block inside [[{ }]] runs. 78 is not 90 or more, so Java skips this block.`,`مەرجی نێو کەوانەکە دەپشکنێت. ئەگەر true بێت، بلۆکی نێو [[{ }]] جێبەجێ دەبێت. 78 لە 90 کەمترە، بۆیە جاڤا ئەم بلۆکە دەبوورێت.`],
+   [`} else if (score >= 70) {\n    System.out.println("Good");`,`Only checked when the first condition was false. 78 is 70 or more, so "Good" prints and Java skips everything else.`,`تەنها کاتێک دەپشکنرێت کە مەرجی یەکەم false بووبێت. 78 لە 70 زیاترە، بۆیە "Good" چاپ دەکرێت و جاڤا هەموو شتێکی تر دەبوورێت.`],
+   [`} else {\n    System.out.println("Keep trying");\n}`,`[[else]] runs when none of the conditions above were true.`,`[[else]] کاتێک جێبەجێ دەبێت کە هیچ کام لە مەرجەکانی سەرەوە true نەبووبێت.`]
+  ]},
+  {title:B('switch and the ternary operator','switch و کارپێکەری سێ-بەشی'),inMain:true,out:`Monday`,rows:[
+   [`int day = 3;`,`Day number: 1 = Saturday, 2 = Sunday, 3 = Monday.`,`ژمارەی ڕۆژ: 1 = شەممە، 2 = یەکشەممە، 3 = دووشەممە.`],
+   [`String name = switch (day) {`,`A **switch expression** picks a value depending on [[day]] and stores it in [[name]].`,`**switch expression** بەهایەک هەڵدەبژێرێت بەگوێرەی [[day]] و لە [[name]] هەڵیدەگرێت.`],
+   [`    case 1 -> "Saturday";\n    case 2 -> "Sunday";`,`Each [[case]] compares [[day]] with a value. The arrow [[->]] gives the result. No [[break]] is needed.`,`هەر [[case]]ێک [[day]] لەگەڵ بەهایەک بەراورد دەکات. ئاماژەی [[->]] ئەنجامەکە دەدات. پێویست بە [[break]] ناکات.`],
+   [`    case 3 -> "Monday";`,`[[day]] is 3, so [[name]] becomes "Monday".`,`[[day]] یەکسانە بە 3، بۆیە [[name]] دەبێتە "Monday".`],
+   [`    default -> "Unknown";\n};`,`[[default]] runs if nothing matches. The [[;]] after [[}]] is needed because this is an expression.`,`ئەگەر هیچ شتێک نەگونجا [[default]] جێبەجێ دەبێت. [[;]] دوای [[}]] پێویستە چونکە ئەمە expressionە.`],
+   [`System.out.println(name);`,`Prints Monday.`,`Monday چاپ دەکات.`],
+   [`String type = (day % 2 == 0) ? "even" : "odd";`,`The **ternary operator** is a one-line if/else: [[condition ? valueIfTrue : valueIfFalse]]. Here day is 3, so type is "odd".`,`**کارپێکەری سێ-بەشی** if/else یە لە یەک دێڕدا: [[مەرج ? ئەگەرTrue : ئەگەرFalse]]. لێرە day یەکسانە بە 3، بۆیە type دەبێتە "odd".`]
+  ]}
+ ],
+ pts:[
+  B(`Always use braces [[{ }]], even for a one-line [[if]]. It prevents silly bugs later.`,`هەمیشە [[{ }]] بەکاربهێنە، تەنانەت بۆ [[if]]ی یەک دێڕیش. دواتر لە هەڵەی گێلانە دەتپارێزێت.`),
+  B(`[[if (x = 5)]] is a bug: [[=]] stores. Write [[if (x == 5)]].`,`[[if (x = 5)]] هەڵەیە: [[=]] هەڵدەگرێت. بنووسە [[if (x == 5)]].`)
+ ],
+ lab:{title:B('Grades, seasons and signs','نمرە، وەرز و نیشانە'),
+  tasks:[
+   B(`Store a score and print a letter: A (90+), B (80+), C (70+), D (60+), otherwise F.`,`نمرەیەک هەڵبگرە و پیتێک چاپ بکە: A (90+)، B (80+)، C (70+)، D (60+)، ئەگەرنا F.`),
+   B(`Given a month number (1–12), use [[switch]] to print the season.`,`ژمارەی مانگێک (1–12) بدرێت، بە [[switch]] وەرزەکە چاپ بکە.`),
+   B(`Print whether a number is positive, negative or zero.`,`چاپ بکە کە ژمارەیەک ئەرێنییە، نەرێنییە یان سفرە.`)
+  ],
+  hint:B(`In a switch, one case can hold several values: [[case 12, 1, 2 -> "Winter";]]`,`لە switch دا یەک case دەتوانێت چەند بەهایەک هەڵبگرێت: [[case 12, 1, 2 -> "Winter";]]`),
+  sol:{inMain:true,top:[],code:`int score = 84;
+if (score >= 90) {
+    System.out.println("A");
+} else if (score >= 80) {
+    System.out.println("B");
+} else if (score >= 70) {
+    System.out.println("C");
+} else if (score >= 60) {
+    System.out.println("D");
+} else {
+    System.out.println("F");
+}
+int month = 7;
+String season = switch (month) {
+    case 12, 1, 2 -> "Winter";
+    case 3, 4, 5 -> "Spring";
+    case 6, 7, 8 -> "Summer";
+    default -> "Autumn";
+};
+System.out.println(season);
+int n = -4;
+if (n > 0) {
+    System.out.println("Positive");
+} else if (n < 0) {
+    System.out.println("Negative");
+} else {
+    System.out.println("Zero");
+}`}}
+});
+/* ───────── 6. LOOPS ───────── */
+L({
+ id:'loops', lvl:0, min:30, en:'Loops: repeating work', ku:'لووپ: دووبارەکردنەوەی کار',
+ idea:B(
+  `A loop repeats code so you do not have to copy it. Use [[for]] when you know how many times, [[while]] when you repeat until something changes, and [[do-while]] when the code must run at least once.`,
+  `لووپ (loop) کۆدەکە دووبارە دەکاتەوە بۆ ئەوەی کۆپی نەکەیت. [[for]] بەکاربهێنە کاتێک دەزانیت چەند جار، [[while]] کاتێک دووبارە دەکەیتەوە تا شتێک دەگۆڕێت، و [[do-while]] کاتێک کۆدەکە دەبێت بەلایەنی کەمەوە یەک جار جێبەجێ بێت.`),
+ ex:[
+  {title:B('for, while and do-while','for و while و do-while'),inMain:true,out:`Round 1\nRound 2\nRound 3\nRound 4\nRound 5\n3\n2\n1\nRuns once`,rows:[
+   [`for (int i = 1; i <= 5; i++) {`,`Three parts: **start** ([[int i = 1]]), **condition** ([[i <= 5]]) and **step** ([[i++]]). The loop repeats while the condition is true.`,`سێ بەش: **دەستپێک** ([[int i = 1]])، **مەرج** ([[i <= 5]]) و **هەنگاو** ([[i++]]). لووپەکە دووبارە دەبێتەوە تا مەرجەکە true بێت.`],
+   [`    System.out.println("Round " + i);\n}`,`The body runs 5 times and prints Round 1 to Round 5.`,`لەشی لووپەکە 5 جار جێبەجێ دەبێت و Round 1 تا Round 5 چاپ دەکات.`],
+   [`int n = 3;`,`A counter for the next loop.`,`ژمێرەرێک بۆ لووپی دواتر.`],
+   [`while (n > 0) {`,`Repeats as long as [[n > 0]]. Use [[while]] when you do not know the number of rounds in advance.`,`تا [[n > 0]] بێت دووبارە دەبێتەوە. [[while]] بەکاربهێنە کاتێک ژمارەی خولەکان لە پێشدا نازانیت.`],
+   [`    System.out.println(n);\n    n--;\n}`,`Prints 3, 2, 1. The [[n--]] is essential: without it the loop never ends (an **infinite loop**).`,`3، 2، 1 چاپ دەکات. [[n--]] زۆر گرنگە: بەبێ ئەو لووپەکە هەرگیز تەواو نابێت (**infinite loop**).`],
+   [`do {\n    System.out.println("Runs once");\n} while (false);`,`[[do-while]] checks the condition AFTER the body, so the body always runs at least once, even though the condition is false.`,`[[do-while]] مەرجەکە دوای لەشەکە دەپشکنێت، بۆیە لەشەکە هەمیشە بەلایەنی کەمەوە یەک جار جێبەجێ دەبێت، تەنانەت ئەگەر مەرجەکە false بێت.`]
+  ]},
+  {title:B('break, continue and nested loops','break و continue و لووپی ناو لووپ'),inMain:true,out:`1 2 4 5 \n1\t2\t3\t\n2\t4\t6\t\n3\t6\t9\t`,rows:[
+   [`for (int i = 1; i <= 10; i++) {`,`A loop from 1 to 10.`,`لووپێک لە 1 تا 10.`],
+   [`    if (i == 3) continue;`,`[[continue]] skips the rest of this round and jumps to the next one.`,`[[continue]] ماوەی ئەم خولە دەبوورێت و دەچێتە خولی دواتر.`],
+   [`    if (i == 6) break;`,`[[break]] stops the whole loop immediately.`,`[[break]] هەموو لووپەکە یەکسەر دەوەستێنێت.`],
+   [`    System.out.print(i + " ");\n}`,`Prints 1 2 4 5. The number 3 was skipped and the loop stopped at 6.`,`1 2 4 5 چاپ دەکات. ژمارە 3 بوورا و لووپەکە لە 6 وەستا.`],
+   [`System.out.println();`,`An empty [[println()]] just moves to a new line.`,`[[println()]]ی بەتاڵ تەنها دەچێتە دێڕی نوێ.`],
+   [`for (int row = 1; row <= 3; row++) {`,`Outer loop: one round for each row.`,`لووپی دەرەوە: یەک خول بۆ هەر ڕیزێک.`],
+   [`    for (int col = 1; col <= 3; col++) {\n        System.out.print(row * col + "\\t");\n    }`,`Inner loop: for every row it runs completely (3 times). [[\\t]] adds a tab space.`,`لووپی ناوەوە: بۆ هەر ڕیزێک بە تەواوی جێبەجێ دەبێت (3 جار). [[\\t]] بۆشاییەکی تاب زیاد دەکات.`],
+   [`    System.out.println();\n}`,`After each row, jump to a new line. The result is a 3×3 multiplication table.`,`دوای هەر ڕیزێک، دەچێتە دێڕی نوێ. ئەنجامەکە خشتەی لێکدانی 3×3 ە.`]
+  ]}
+ ],
+ pts:[
+  B(`Off-by-one errors are the most common loop bug: [[i < 5]] runs 5 times from 0, while [[i <= 5]] runs 6 times.`,`هەڵەی یەک-زیاد یان یەک-کەم باوترین هەڵەی لووپە: [[i < 5]] لە 0ەوە 5 جار دەخولێتەوە، بەڵام [[i <= 5]] 6 جار.`),
+  B(`Always make sure something inside a [[while]] loop changes the condition.`,`هەمیشە دڵنیابە شتێک لەناو لووپی [[while]] مەرجەکە دەگۆڕێت.`)
+ ],
+ lab:{title:B('Numbers, sums and stars','ژمارە، کۆکردنەوە و ئەستێرە'),
+  tasks:[
+   B(`Print the numbers 1 to 10 on one line.`,`ژمارەکانی 1 تا 10 لەسەر یەک دێڕ چاپ بکە.`),
+   B(`Calculate and print the sum of 1 to 100.`,`کۆی 1 تا 100 بژمێرە و چاپی بکە.`),
+   B(`Print the multiplication table of 7 up to 10.`,`خشتەی لێکدانی 7 تا 10 چاپ بکە.`),
+   B(`Draw a triangle of stars with 4 rows.`,`سێگۆشەیەک لە ئەستێرە بە 4 ڕیز بکێشە.`)
+  ],
+  hint:B(`For the triangle, row number [[r]] needs [[r]] stars: use an inner loop that runs [[r]] times.`,`بۆ سێگۆشەکە، ڕیزی ژمارە [[r]] پێویستی بە [[r]] ئەستێرەیە: لووپێکی ناوەوە بەکاربهێنە کە [[r]] جار دەخولێتەوە.`),
+  sol:{inMain:true,top:[],code:`for (int i = 1; i <= 10; i++) {
+    System.out.print(i + " ");
+}
+System.out.println();
+int sum = 0;
+for (int i = 1; i <= 100; i++) {
+    sum += i;
+}
+System.out.println("Sum = " + sum);
+for (int i = 1; i <= 10; i++) {
+    System.out.println("7 x " + i + " = " + (7 * i));
+}
+for (int row = 1; row <= 4; row++) {
+    for (int s = 1; s <= row; s++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}`}}
+});
+
+/* ───────── 7. ARRAYS ───────── */
+L({
+ id:'arrays', lvl:1, min:30, en:'Arrays', ku:'ئارەی (Arrays)',
+ idea:B(
+  `An **array** stores many values of the same type in one variable, like a row of numbered lockers. The numbers (called **indexes**) start at 0, not 1.`,
+  `**ئارەی** (array) چەندین بەهای هاوجۆر لە یەک گۆڕاودا هەڵدەگرێت، وەک ڕیزێک لە سندوقی ژمارەدار. ژمارەکان (پێیان دەڵێن **index**) لە 0 دەست پێدەکەن، نەک 1.`),
+ ex:[
+  {title:B('Create, read and loop','دروستکردن، خوێندنەوە و لووپ'),inMain:true,out:`90\n4\n78`,rows:[
+   [`int[] scores = {90, 75, 60, 85};`,`Creates an array of four [[int]]s. The square brackets [[ [] ]] after the type mean "array of".`,`ئارەییەک لە چوار [[int]] دروست دەکات. کەوانەی چوارگۆشە [[ [] ]] دوای جۆرەکە واتە «ئارەییەک لە».`],
+   [`System.out.println(scores[0]);`,`Reads the first element (index 0): 90.`,`یەکەم توخم دەخوێنێتەوە (index 0): 90.`],
+   [`scores[2] = 65;`,`Replaces the third element (index 2): 60 becomes 65.`,`توخمی سێیەم دەگۆڕێت (index 2): 60 دەبێتە 65.`],
+   [`System.out.println(scores.length);`,`[[length]] is the number of elements: 4. No brackets, because it is a field, not a method.`,`[[length]] ژمارەی توخمەکانە: 4. کەوانەی نییە چونکە فیڵدە نەک میسۆد.`],
+   [`int total = 0;\nfor (int s : scores) {\n    total += s;\n}`,`A **for-each** loop: for every [[s]] inside [[scores]], add it to [[total]]. Simpler than using indexes.`,`لووپی **for-each**: بۆ هەر [[s]]ێک لەناو [[scores]]، زیادی بکە بۆ [[total]]. لە بەکارهێنانی index ئاسانترە.`],
+   [`System.out.println(total / scores.length);`,`Average: 315 / 4 = 78 (integer division drops the .75).`,`تێکڕا: 315 / 4 = 78 (دابەشکردنی تەواو .75 لادەبات).`],
+   [`String[] names = new String[3];\nnames[0] = "Aram";`,`Another way: create an empty array with room for 3 items, then fill it. Unfilled text slots hold [[null]].`,`ڕێگایەکی تر: ئارەییەکی بەتاڵ بۆ 3 توخم دروست بکە، پاشان پڕی بکەرەوە. شوێنە پڕنەکراوەکانی تێکست [[null]] هەڵدەگرن.`]
+  ]},
+  {title:B('Handy tools: Arrays.sort','ئامرازی سوودبەخش: Arrays.sort'),inMain:true,out:`[1, 2, 5, 9]`,rows:[
+   [`import java.util.Arrays;`,`The [[Arrays]] helper class lives in [[java.util]].`,`کڵاسی یارمەتیدەری [[Arrays]] لە [[java.util]] دایە.`,'top'],
+   [`int[] nums = {5, 2, 9, 1};`,`An unsorted array.`,`ئارەییەکی ڕیزنەکراو.`],
+   [`Arrays.sort(nums);`,`Sorts the array in place, smallest first.`,`ئارەییەکە ڕیز دەکات، لە بچووکەوە بۆ گەورە.`],
+   [`System.out.println(Arrays.toString(nums));`,`Printing an array directly shows a strange code. [[Arrays.toString]] turns it into readable text.`,`چاپکردنی ڕاستەوخۆی ئارەی کۆدێکی سەیر پیشان دەدات. [[Arrays.toString]] دەیکات بە نووسینێکی خوێندراو.`]
+  ]}
+ ],
+ pts:[
+  B(`Valid indexes are 0 to [[length - 1]]. Using [[scores[4] ]] on a 4-element array throws [[ArrayIndexOutOfBoundsException]].`,`indexە دروستەکان لە 0 تا [[length - 1]] ن. بەکارهێنانی [[scores[4] ]] لەسەر ئارەییەکی 4 توخمی [[ArrayIndexOutOfBoundsException]] فڕێ دەدات.`),
+  B(`An array has a fixed size. When you need a list that grows, use [[ArrayList]] (lesson 13).`,`ئارەی قەبارەیەکی جێگیری هەیە. کاتێک لیستێکت دەوێت گەورە ببێت، [[ArrayList]] بەکاربهێنە (وانەی 13).`)
+ ],
+ lab:{title:B('Analyse a list of numbers','لیستێک لە ژمارە شیبکەرەوە'),
+  tasks:[
+   B(`Create an array of 5 numbers and print the largest one.`,`ئارەییەک لە 5 ژمارە دروست بکە و گەورەترینیان چاپ بکە.`),
+   B(`Print the array in reverse order.`,`ئارەییەکە بە پێچەوانە چاپ بکە.`),
+   B(`Count how many numbers are even.`,`بژمێرە چەند ژمارە جووتن.`)
+  ],
+  hint:B(`For the maximum: start with [[max = nums[0] ]], then replace it whenever you find something bigger.`,`بۆ گەورەترین: بە [[max = nums[0] ]] دەست پێبکە، پاشان هەر کاتێک شتێکی گەورەتر دۆزیتەوە بیگۆڕە.`),
+  sol:{inMain:true,top:[],code:`int[] nums = {12, 7, 33, 4, 20};
+int max = nums[0];
+for (int n : nums) {
+    if (n > max) {
+        max = n;
+    }
+}
+System.out.println("Max: " + max);
+for (int i = nums.length - 1; i >= 0; i--) {
+    System.out.print(nums[i] + " ");
+}
+System.out.println();
+int evens = 0;
+for (int n : nums) {
+    if (n % 2 == 0) {
+        evens++;
+    }
+}
+System.out.println("Evens: " + evens);`}}
+});
+
+/* ───────── 8. STRINGS ───────── */
+L({
+ id:'strings', lvl:1, min:30, en:'Working with Strings', ku:'کارکردن لەگەڵ String',
+ idea:B(
+  `A [[String]] is text. Strings are **immutable**: methods never change the original, they give you a new String. Most String work is done with ready-made methods.`,
+  `[[String]] تێکستە. Stringەکان **نەگۆڕن** (immutable): میسۆدەکان هەرگیز ڕەسەنەکە ناگۆڕن، String ێکی نوێ دەدەنەوە. زۆربەی کارەکانی String بە میسۆدی ئامادەکراو ئەنجام دەدرێن.`),
+ ex:[
+  {title:B('Common String methods','میسۆدە باوەکانی String'),inMain:true,out:`16\nJAVA PROGRAMMING\nJ\nJava\n5\nKurdish Programming\ntrue\nfalse\ntrue`,rows:[
+   [`String text = "Java Programming";`,`Our sample text. It has 16 characters (the space counts).`,`تێکستی نموونەکەمان. 16 پیتی هەیە (بۆشاییش دەژمێردرێت).`],
+   [`System.out.println(text.length());`,`Number of characters: 16.`,`ژمارەی پیتەکان: 16.`],
+   [`System.out.println(text.toUpperCase());`,`Returns a new String in capitals. [[toLowerCase()]] does the opposite.`,`String ێکی نوێ بە پیتی گەورە دەگەڕێنێتەوە. [[toLowerCase()]] پێچەوانەکەیەتی.`],
+   [`System.out.println(text.charAt(0));`,`The character at index 0: J. Strings count from 0 too.`,`پیتی index 0: J. Stringیش لە 0ەوە دەژمێرێت.`],
+   [`System.out.println(text.substring(0, 4));`,`Cuts from index 0 up to (not including) index 4: Java.`,`لە index 0 دەیبڕێت تا index 4 (خۆی ناگرێتەوە): Java.`],
+   [`System.out.println(text.indexOf("Pro"));`,`Position where "Pro" starts: 5. Returns -1 if not found.`,`شوێنی دەستپێکردنی "Pro": 5. ئەگەر نەدۆزرایەوە -1 دەگەڕێنێتەوە.`],
+   [`System.out.println(text.replace("Java", "Kurdish"));`,`Replaces text and returns a new String. The original [[text]] stays unchanged.`,`تێکست دەگۆڕێت و String ێکی نوێ دەگەڕێنێتەوە. [[text]]ی ڕەسەن هەروەک خۆی دەمێنێتەوە.`],
+   [`System.out.println(text.contains("gram"));`,`Does the text contain "gram"? true.`,`ئایا تێکستەکە "gram"ی تێدایە؟ true.`],
+   [`String a = "hi";\nString b = new String("hi");`,`Two Strings with the same content but stored as different objects.`,`دوو String بە هەمان ناوەڕۆک بەڵام وەک دوو ئۆبجێکتی جیاواز هەڵگیراون.`],
+   [`System.out.println(a == b);`,`[[==]] compares if they are the SAME object: false.`,`[[==]] دەپشکنێت ئایا ھەمان ئۆبجێکتن: false.`],
+   [`System.out.println(a.equals(b));`,`[[.equals()]] compares the CONTENT: true. Always use it for Strings.`,`[[.equals()]] ناوەڕۆک بەراورد دەکات: true. هەمیشە بۆ String بەکاری بهێنە.`]
+  ]},
+  {title:B('split, StringBuilder and printf','split و StringBuilder و printf'),inMain:true,out:`Shilan\nJava 21\nAram has 42 points (87.5%)`,rows:[
+   [`String csv = "Aram,Shilan,Dana";\nString[] parts = csv.split(",");`,`[[split]] cuts a String at every comma and returns an array of the pieces.`,`[[split]] String دەبڕێت لە هەر کۆمایەک و ئارەییەک لە پارچەکان دەگەڕێنێتەوە.`],
+   [`System.out.println(parts[1]);`,`The second piece: Shilan.`,`پارچەی دووەم: Shilan.`],
+   [`StringBuilder sb = new StringBuilder();\nsb.append("Java").append(" ").append("21");`,`When you build text in many steps, [[StringBuilder]] is faster than joining Strings with [[+]]. [[append]] adds to the end.`,`کاتێک تێکست بە چەند هەنگاو دروست دەکەیت، [[StringBuilder]] لە لکاندن بە [[+]] خێراترە. [[append]] لە کۆتاییەوە زیاد دەکات.`],
+   [`System.out.println(sb.toString());`,`Converts it back to a normal String: Java 21.`,`دەیگەڕێنێتەوە بۆ String ی ئاسایی: Java 21.`],
+   [`System.out.printf("%s has %d points (%.1f%%)%n", "Aram", 42, 87.456);`,`Formatted printing. [[%s]] = text, [[%d]] = whole number, [[%.1f]] = decimal with 1 digit, [[%%]] = a percent sign, [[%n]] = new line.`,`چاپکردنی فۆرماتکراو. [[%s]] = تێکست، [[%d]] = ژمارەی تەواو، [[%.1f]] = دەیی بە یەک ژمارە، [[%%]] = نیشانەی سەدی، [[%n]] = دێڕی نوێ.`]
+  ]}
+ ],
+ pts:[
+  B(`Never compare Strings with [[==]]. Use [[.equals()]] or [[.equalsIgnoreCase()]].`,`هەرگیز String بە [[==]] بەراورد مەکە. [[.equals()]] یان [[.equalsIgnoreCase()]] بەکاربهێنە.`),
+  B(`Strings never change. [[text.toUpperCase();]] alone does nothing useful: store the result, [[text = text.toUpperCase();]].`,`String هەرگیز ناگۆڕێت. [[text.toUpperCase();]] بە تەنیا هیچ سوودێکی نییە: ئەنجامەکە هەڵبگرە، [[text = text.toUpperCase();]].`)
+ ],
+ lab:{title:B('Text detective','ناسەری تێکست'),
+  tasks:[
+   B(`Remove the extra spaces from [["  Hello Kurdistan  "]] with [[trim()]] and print its length.`,`بۆشایی زیادە لە [["  Hello Kurdistan  "]] لابە بە [[trim()]] و درێژییەکەی چاپ بکە.`),
+   B(`Count the vowels (a, e, i, o, u) in the word "programming".`,`پیتە دەنگدارەکان (a, e, i, o, u) لە وشەی "programming" بژمێرە.`),
+   B(`Check whether "level" is a palindrome (reads the same backwards).`,`بپشکنە ئایا "level" palindromە (بە پێچەوانەش وەک خۆی دەخوێنرێتەوە).`)
+  ],
+  hint:B(`To reverse a String: [[new StringBuilder(w).reverse().toString()]]. To test a vowel: [["aeiou".indexOf(c) >= 0]].`,`بۆ پێچەوانەکردنەوەی String: [[new StringBuilder(w).reverse().toString()]]. بۆ پشکنینی پیتی دەنگدار: [["aeiou".indexOf(c) >= 0]].`),
+  sol:{inMain:true,top:[],code:`String s = "  Hello Kurdistan  ";
+System.out.println(s.trim().length());
+String word = "programming";
+int vowels = 0;
+for (int i = 0; i < word.length(); i++) {
+    char c = word.charAt(i);
+    if ("aeiou".indexOf(c) >= 0) {
+        vowels++;
+    }
+}
+System.out.println("Vowels: " + vowels);
+String w = "level";
+String reversed = new StringBuilder(w).reverse().toString();
+System.out.println(w.equals(reversed));`}}
+});
+
+/* ───────── 9. METHODS ───────── */
+L({
+ id:'methods', lvl:1, min:35, en:'Methods: reusable code', ku:'میسۆد: کۆدی دووبارە بەکارهێنراو',
+ idea:B(
+  `A **method** is a named block of code you can call again and again. It can take **parameters** (inputs) and **return** a result (output). Methods keep programs short, clear and easy to fix.`,
+  `**میسۆد** (method) بلۆکێکی کۆدە ناوی هەیە و دەتوانیت دووبارە و دووبارە بانگی بکەیت. دەتوانێت **پارامیتەر** (چوونەژوورەوە) وەربگرێت و ئەنجامێک **بگەڕێنێتەوە** (return). میسۆد پرۆگرام کورت، ڕوون و ئاسان بۆ چاککردن دەکات.`),
+ ex:[
+  {title:B('Parameters and return values','پارامیتەر و بەهای گەڕاوە'),inMain:false,out:`10\nHello, Aram!`,rows:[
+   [`public class Main {`,`Our class. Methods live inside it.`,`کڵاسەکەمان. میسۆدەکان لەناو ئەودان.`],
+   [`    static int add(int a, int b) {\n        return a + b;\n    }`,`A method: return type [[int]], name [[add]], and two **parameters**. [[return]] sends the result back to whoever called it.`,`میسۆدێک: جۆری گەڕاوە [[int]]، ناو [[add]]، و دوو **پارامیتەر**. [[return]] ئەنجامەکە دەگەڕێنێتەوە بۆ ئەوەی بانگی کردووە.`],
+   [`    static void greet(String name) {\n        System.out.println("Hello, " + name + "!");\n    }`,`[[void]] means "returns nothing": this method only performs an action.`,`[[void]] واتە «هیچ ناگەڕێنێتەوە»: ئەم میسۆدە تەنها کارێک ئەنجام دەدات.`],
+   [`    public static void main(String[] args) {`,`[[main]] is a method too. It calls the others.`,`[[main]]یش میسۆدێکە. میسۆدەکانی تر بانگ دەکات.`],
+   [`        int result = add(4, 6);`,`Calling a method: 4 and 6 are **arguments**. [[add]] returns 10, which is stored in [[result]].`,`بانگکردنی میسۆد: 4 و 6 **ئارگیومێنتن**. [[add]] 10 دەگەڕێنێتەوە و لە [[result]] هەڵدەگیرێت.`],
+   [`        System.out.println(result);\n        greet("Aram");`,`Prints 10, then calls [[greet]] which prints its own message.`,`10 چاپ دەکات، پاشان [[greet]] بانگ دەکات کە پەیامی خۆی چاپ دەکات.`],
+   [`    }\n}`,`Close [[main]] and the class.`,`[[main]] و کڵاسەکە دادەخات.`]
+  ]},
+  {title:B('Overloading and recursion','Overloading و Recursion'),inMain:false,out:`120\n12.56\n6.0`,rows:[
+   [`public class Main {`,`Same class, new methods.`,`هەمان کڵاس، میسۆدی نوێ.`],
+   [`    static int factorial(int n) {\n        if (n <= 1) return 1;\n        return n * factorial(n - 1);\n    }`,`**Recursion**: a method that calls itself. The **base case** [[n <= 1]] stops it. factorial(5) = 5 × 4 × 3 × 2 × 1 = 120.`,`**Recursion**: میسۆدێک کە خۆی بانگ دەکات. **base case** [[n <= 1]] دەیوەستێنێت. factorial(5) = 5 × 4 × 3 × 2 × 1 = 120.`],
+   [`    static double area(double r) {\n        return 3.14 * r * r;\n    }`,`Area of a circle.`,`ڕووبەری بازنە.`],
+   [`    static double area(double w, double h) {\n        return w * h;\n    }`,`Same name, different parameters: this is **overloading**. Java picks the right one from the arguments you pass.`,`هەمان ناو، پارامیتەری جیاواز: ئەمە **overloading** ە. جاڤا ئەوەی دروستە هەڵدەبژێرێت بەگوێرەی ئەو ئارگیومێنتانەی دەیاندەیت.`],
+   [`    public static void main(String[] args) {\n        System.out.println(factorial(5));\n        System.out.println(area(2));\n        System.out.println(area(2, 3));\n    }\n}`,`Prints 120, then 12.56 (circle, radius 2), then 6.0 (rectangle 2×3).`,`120 چاپ دەکات، پاشان 12.56 (بازنە، نیوەتیرە 2)، پاشان 6.0 (لاکێشە 2×3).`]
+  ]}
+ ],
+ pts:[
+  B(`One method, one job. If you cannot describe a method in a short sentence, split it.`,`یەک میسۆد، یەک کار. ئەگەر نەتوانیت میسۆدێک بە ڕستەیەکی کورت وەسف بکەیت، دابەشی بکە.`),
+  B(`Every recursive method needs a base case, or it never stops ([[StackOverflowError]]).`,`هەر میسۆدێکی recursive پێویستی بە base case هەیە، ئەگەرنا هەرگیز ناوەستێت ([[StackOverflowError]]).`)
+ ],
+ lab:{title:B('Write your own methods','میسۆدی خۆت بنووسە'),
+  tasks:[
+   B(`Write [[isEven(int n)]] that returns a [[boolean]].`,`[[isEven(int n)]] بنووسە کە [[boolean]] دەگەڕێنێتەوە.`),
+   B(`Write [[max(int a, int b)]] that returns the bigger number.`,`[[max(int a, int b)]] بنووسە کە ژمارە گەورەتر دەگەڕێنێتەوە.`),
+   B(`Write [[sumArray(int[] arr)]] that returns the sum of all elements.`,`[[sumArray(int[] arr)]] بنووسە کە کۆی هەموو توخمەکان دەگەڕێنێتەوە.`),
+   B(`Call all three from [[main]] and print the results.`,`هەرسێکیان لە [[main]] بانگ بکە و ئەنجامەکان چاپ بکە.`)
+  ],
+  hint:B(`Start each method with [[static]] and remember the return type before the name.`,`هەر میسۆدێک بە [[static]] دەست پێبکە و لەبیرت بێت جۆری گەڕاوە پێش ناوەکە بنووسیت.`),
+  sol:{inMain:false,top:[],code:`public class Main {
+    static boolean isEven(int n) {
+        return n % 2 == 0;
+    }
+
+    static int max(int a, int b) {
+        return (a > b) ? a : b;
+    }
+
+    static int sumArray(int[] arr) {
+        int sum = 0;
+        for (int x : arr) {
+            sum += x;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isEven(10));
+        System.out.println(max(7, 12));
+        System.out.println(sumArray(new int[]{1, 2, 3, 4}));
+    }
+}`}}
+});
+
+/* ───────── 10. CLASSES & OBJECTS ───────── */
+L({
+ id:'oop1', lvl:1, min:40, en:'Classes and objects', ku:'کڵاس و ئۆبجێکت',
+ idea:B(
+  `A **class** is a blueprint; an **object** is a real thing built from it, like a house plan and the houses built from that plan. A class describes data (**fields**) and actions (**methods**). Hiding fields behind methods is called **encapsulation**.`,
+  `**کڵاس** (class) نەخشەیە؛ **ئۆبجێکت** (object) شتێکی ڕاستەقینەیە لەسەر ئەو نەخشەیە دروست دەکرێت، وەک نەخشەی ماڵ و ئەو ماڵانەی لەسەری دروست دەکرێن. کڵاس داتا (**فیڵد**) و کارەکان (**میسۆد**) وەسف دەکات. شاردنەوەی فیڵدەکان لە پشت میسۆدەکانەوە پێی دەوترێت **داپۆشین** (encapsulation).`),
+ ex:[{title:B('A Student class','کڵاسی Student'),inMain:false,out:`I am Aram, grade 85\nI am Aram, grade 90`,rows:[
+  [`class Student {`,`The blueprint for every student. It is not [[public]], so it can share a file with [[Main]].`,`نەخشەی هەموو خوێندکارێک. [[public]] نییە، بۆیە دەتوانێت لەگەڵ [[Main]] لە یەک فایل بێت.`],
+  [`    private String name;\n    private int grade;`,`**Fields** store each object's own data. [[private]] hides them from outside code (**encapsulation**).`,`**فیڵد**ەکان داتای تایبەتی هەر ئۆبجێکتێک هەڵدەگرن. [[private]] لە کۆدی دەرەوە دەیانشارێتەوە (**داپۆشین**).`],
+  [``,null,null],
+  [`    Student(String name, int grade) {\n        this.name = name;\n        this.grade = grade;\n    }`,`The **constructor** runs when you write [[new Student(...)]]. It has the class name and no return type. [[this.name]] is the field; [[name]] is the parameter.`,`**کۆنستراکتەر** (constructor) کاتێک جێبەجێ دەبێت کە [[new Student(...)]] دەنووسیت. ناوی کڵاسەکەی هەیە و جۆری گەڕاوەی نییە. [[this.name]] فیڵدەکەیە؛ [[name]] پارامیتەرەکەیە.`],
+  [``,null,null],
+  [`    String getName() {\n        return name;\n    }`,`A **getter** lets outside code read a private field.`,`**getter** وا دەکات کۆدی دەرەوە بتوانێت فیڵدێکی private بخوێنێتەوە.`],
+  [`    void setGrade(int grade) {\n        if (grade >= 0 && grade <= 100) {\n            this.grade = grade;\n        }\n    }`,`A **setter** changes a field safely. Here it only accepts grades between 0 and 100, so a Student can never hold an invalid grade.`,`**setter** فیڵدێک بە سەلامەتی دەگۆڕێت. لێرە تەنها نمرەی نێوان 0 تا 100 قبوڵ دەکات، بۆیە Student هەرگیز نمرەی هەڵە هەڵناگرێت.`],
+  [`    void introduce() {\n        System.out.println("I am " + name + ", grade " + grade);\n    }\n}`,`A normal method that uses the object's own fields. Then the class closes.`,`میسۆدێکی ئاسایی کە فیڵدەکانی خودی ئۆبجێکتەکە بەکاردێنێت. پاشان کڵاسەکە دادەخرێت.`],
+  [``,null,null],
+  [`public class Main {\n    public static void main(String[] args) {`,`The program's entry point, as always.`,`خاڵی دەستپێکردنی پرۆگرامەکە، وەک هەمیشە.`],
+  [`        Student s1 = new Student("Aram", 85);`,`Creates an **object**. [[new]] calls the constructor; [[s1]] is the variable that points to the new student.`,`**ئۆبجێکتێک** دروست دەکات. [[new]] کۆنستراکتەرەکە بانگ دەکات؛ [[s1]] ئەو گۆڕاوەیە کە ئاماژە بە خوێندکارە نوێیەکە دەکات.`],
+  [`        s1.introduce();`,`The dot calls a method on that object. Prints: I am Aram, grade 85.`,`خاڵەکە میسۆدێک لەسەر ئەو ئۆبجێکتە بانگ دەکات. چاپ دەکات: I am Aram, grade 85.`],
+  [`        s1.setGrade(120);`,`Rejected: 120 is more than 100, so nothing changes.`,`ڕەتکرایەوە: 120 لە 100 زیاترە، بۆیە هیچ ناگۆڕێت.`],
+  [`        s1.setGrade(90);\n        s1.introduce();`,`Accepted. Prints: I am Aram, grade 90.`,`قبوڵکرا. چاپ دەکات: I am Aram, grade 90.`],
+  [`    }\n}`,`Close [[main]] and the class.`,`[[main]] و کڵاسەکە دادەخات.`]
+ ]}],
+ pts:[
+  B(`Make fields [[private]] and give access through methods. This is how you protect your data.`,`فیڵدەکان [[private]] بکە و لە ڕێگەی میسۆدەوە دەستپێگەیشتن بدە. بەم شێوەیە داتاکانت دەپارێزیت.`),
+  B(`Each [[new]] creates a separate object with its own copy of the fields.`,`هەر [[new]]ێک ئۆبجێکتێکی جیاواز دروست دەکات بە کۆپییەکی تایبەت بە خۆی لە فیڵدەکان.`)
+ ],
+ lab:{title:B('Build a BankAccount','BankAccount دروست بکە'),
+  tasks:[
+   B(`Create a class [[BankAccount]] with private fields [[owner]] and [[balance]], and a constructor.`,`کڵاسی [[BankAccount]] دروست بکە بە فیڵدی private [[owner]] و [[balance]] و کۆنستراکتەرێک.`),
+   B(`Add [[deposit(amount)]]: only accept amounts above 0.`,`[[deposit(amount)]] زیاد بکە: تەنها بڕی سەروو 0 قبوڵ بکە.`),
+   B(`Add [[withdraw(amount)]]: refuse (and print a message) if the balance is not enough.`,`[[withdraw(amount)]] زیاد بکە: ئەگەر باڵانس بەس نەبوو ڕەتی بکەرەوە (و پەیامێک چاپ بکە).`),
+   B(`Add [[show()]] and test everything in [[main]].`,`[[show()]] زیاد بکە و هەموو شتێک لە [[main]] تاقی بکەرەوە.`)
+  ],
+  hint:B(`Use [[balance += amount;]] and [[balance -= amount;]] after checking the rules with [[if]].`,`دوای پشکنینی ڕێساکان بە [[if]]، [[balance += amount;]] و [[balance -= amount;]] بەکاربهێنە.`),
+  sol:{inMain:false,top:[],code:`class BankAccount {
+    private String owner;
+    private double balance;
+
+    BankAccount(String owner, double balance) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        } else {
+            System.out.println("Not enough money");
+        }
+    }
+
+    void show() {
+        System.out.println(owner + ": " + balance);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Dana", 100);
+        acc.deposit(50);
+        acc.withdraw(500);
+        acc.withdraw(30);
+        acc.show();
+    }
+}`}}
+});
+/* ───────── 11. INHERITANCE ───────── */
+L({
+ id:'oop2', lvl:1, min:45, en:'Inheritance, polymorphism and interfaces', ku:'میراتگری، فرەڕووی و ئینتەرفەیس',
+ idea:B(
+  `**Inheritance** lets a class reuse another class: a [[Dog]] is an [[Animal]]. **Polymorphism** means one call can behave differently depending on the real object. An **interface** is a promise: "any class that implements me must have these methods".`,
+  `**میراتگری** (inheritance) وا دەکات کڵاسێک کڵاسێکی تر بەکاربهێنێتەوە: [[Dog]] یەکێکە لە [[Animal]]. **فرەڕووی** (polymorphism) واتە یەک بانگکردن بەگوێرەی ئۆبجێکتی ڕاستەقینە جیاواز ڕەفتار دەکات. **ئینتەرفەیس** (interface) بەڵێنێکە: «هەر کڵاسێک من جێبەجێ بکات دەبێت ئەم میسۆدانەی هەبێت».`),
+ ex:[
+  {title:B('extends and @Override','extends و @Override'),inMain:false,out:`Generic makes a sound\nRex says Woof!`,rows:[
+   [`class Animal {\n    String name;`,`The **parent class** (superclass) with one field.`,`**کڵاسی دایک** (superclass) بە یەک فیڵدەوە.`],
+   [`    Animal(String name) {\n        this.name = name;\n    }`,`Constructor that stores the name.`,`کۆنستراکتەرێک کە ناوەکە هەڵدەگرێت.`],
+   [`    void speak() {\n        System.out.println(name + " makes a sound");\n    }\n}`,`A general behaviour every animal has.`,`ڕەفتارێکی گشتی کە هەموو ئاژەڵێک هەیەتی.`],
+   [`class Dog extends Animal {`,`[[extends]] means Dog **inherits** the field [[name]] and the method [[speak]] from Animal.`,`[[extends]] واتە Dog فیڵدی [[name]] و میسۆدی [[speak]] لە Animal **دەگرێتە میرات**.`],
+   [`    Dog(String name) {\n        super(name);\n    }`,`[[super(name)]] calls the parent's constructor. It must be the first line.`,`[[super(name)]] کۆنستراکتەری دایک بانگ دەکات. دەبێت یەکەم دێڕ بێت.`],
+   [`    @Override\n    void speak() {\n        System.out.println(name + " says Woof!");\n    }\n}`,`[[@Override]] replaces the parent's version with a new one. The compiler warns you if you misspell the method name.`,`[[@Override]] وەشانی دایک بە وەشانێکی نوێ دەگۆڕێت. ئەگەر ناوی میسۆدەکەت هەڵە نووسیبێت کۆمپایلەر ئاگادارت دەکاتەوە.`],
+   [`public class Main {\n    public static void main(String[] args) {`,`Entry point.`,`خاڵی دەستپێک.`],
+   [`        Animal a = new Animal("Generic");\n        Animal d = new Dog("Rex");`,`**Polymorphism**: the variable type is [[Animal]], but [[d]] really holds a [[Dog]].`,`**فرەڕووی**: جۆری گۆڕاوەکە [[Animal]] ە، بەڵام [[d]] لە ڕاستیدا [[Dog]] ێک هەڵدەگرێت.`],
+   [`        a.speak();\n        d.speak();\n    }\n}`,`Java looks at the real object at run time: the Animal prints "makes a sound", the Dog prints "says Woof!".`,`جاڤا لە کاتی جێبەجێکردن سەیری ئۆبجێکتی ڕاستەقینە دەکات: Animal دەڵێت "makes a sound"، Dog دەڵێت "says Woof!".`]
+  ]},
+  {title:B('An interface','ئینتەرفەیسێک'),inMain:false,out:`3.141592653589793\n6.0`,rows:[
+   [`interface Shape {\n    double area();\n}`,`An **interface** lists methods without bodies. It only says WHAT must exist, not HOW.`,`**ئینتەرفەیس** میسۆدەکان بەبێ لەش دەخاتە ڕوو. تەنها دەڵێت چی دەبێت هەبێت، نەک چۆن.`],
+   [`class Circle implements Shape {\n    private double r;`,`[[implements]] promises to provide every method of the interface.`,`[[implements]] بەڵێن دەدات هەموو میسۆدەکانی ئینتەرفەیسەکە دابین بکات.`],
+   [`    Circle(double r) {\n        this.r = r;\n    }\n\n    public double area() {\n        return Math.PI * r * r;\n    }\n}`,`Circle keeps its radius and calculates its own area. Interface methods must be [[public]].`,`Circle نیوەتیرەکەی هەڵدەگرێت و ڕووبەرەکەی خۆی دەژمێرێت. میسۆدەکانی ئینتەرفەیس دەبێت [[public]] بن.`],
+   [`class Rect implements Shape {\n    private double w, h;\n\n    Rect(double w, double h) {\n        this.w = w;\n        this.h = h;\n    }\n\n    public double area() {\n        return w * h;\n    }\n}`,`A different class, the same promise, a different formula.`,`کڵاسێکی جیاواز، هەمان بەڵێن، فۆرموولەیەکی جیاواز.`],
+   [`public class Main {\n    public static void main(String[] args) {`,`Entry point.`,`خاڵی دەستپێک.`],
+   [`        Shape[] shapes = { new Circle(1), new Rect(2, 3) };`,`One array holds different kinds of shapes, because both are a [[Shape]].`,`یەک ئارەی دەتوانێت جۆری جیاوازی شێپ هەڵبگرێت، چونکە هەردووکیان [[Shape]] ن.`],
+   [`        for (Shape s : shapes) {\n            System.out.println(s.area());\n        }\n    }\n}`,`Same call [[s.area()]], different behaviour for each object. That is polymorphism in action.`,`هەمان بانگکردن [[s.area()]]، ڕەفتاری جیاواز بۆ هەر ئۆبجێکتێک. ئەمە فرەڕووییە لە کاردا.`]
+  ]}
+ ],
+ pts:[
+  B(`Use inheritance for "is-a" relationships (Dog is an Animal). For "can-do" abilities, prefer interfaces.`,`میراتگری بۆ پەیوەندی «یەکێکە لە» بەکاربهێنە (Dog یەکێکە لە Animal). بۆ تواناکانی «دەتوانێت بکات»، ئینتەرفەیس باشترە.`),
+  B(`A class can extend only ONE class but can implement MANY interfaces.`,`کڵاسێک تەنها یەک کڵاس [[extends]] دەکات بەڵام دەتوانێت زۆر ئینتەرفەیس [[implements]] بکات.`)
+ ],
+ lab:{title:B('Employees and managers','کارمەند و بەڕێوەبەر'),
+  tasks:[
+   B(`Create [[Employee]] with [[name]], [[salary]] and a method [[getPay()]] that returns the salary.`,`[[Employee]] دروست بکە بە [[name]]، [[salary]] و میسۆدی [[getPay()]] کە مووچەکە دەگەڕێنێتەوە.`),
+   B(`Create [[Manager extends Employee]] with an extra [[bonus]]; override [[getPay()]] to add the bonus.`,`[[Manager extends Employee]] دروست بکە بە [[bonus]]ێکی زیادە؛ [[getPay()]] override بکە بۆ زیادکردنی بۆنسەکە.`),
+   B(`Put both kinds in one [[Employee[]]] array and print everyone's pay.`,`هەردوو جۆرەکە لە یەک ئارەی [[Employee[]]] دابنێ و مووچەی هەموو کەسێک چاپ بکە.`)
+  ],
+  hint:B(`Use [[protected]] instead of [[private]] for fields the child class needs to read.`,`بۆ ئەو فیڵدانەی کڵاسی منداڵ دەیانخوێنێتەوە، [[protected]] بەکاربهێنە لە جیاتی [[private]].`),
+  sol:{inMain:false,top:[],code:`class Employee {
+    protected String name;
+    protected double salary;
+
+    Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    double getPay() {
+        return salary;
+    }
+}
+
+class Manager extends Employee {
+    private double bonus;
+
+    Manager(String name, double salary, double bonus) {
+        super(name, salary);
+        this.bonus = bonus;
+    }
+
+    @Override
+    double getPay() {
+        return salary + bonus;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Employee[] staff = {
+            new Employee("Aram", 1000),
+            new Manager("Shilan", 2000, 500)
+        };
+        for (Employee e : staff) {
+            System.out.println(e.name + ": " + e.getPay());
+        }
+    }
+}`}}
+});
+
+/* ───────── 12. EXCEPTIONS ───────── */
+L({
+ id:'exc', lvl:2, min:35, en:'Handling errors with exceptions', ku:'چارەسەرکردنی هەڵە بە Exception',
+ idea:B(
+  `Things go wrong: files are missing, users type letters instead of numbers, you divide by zero. An **exception** is Java's way of saying "something went wrong". With [[try / catch]] you handle it and your program keeps running instead of crashing.`,
+  `شتەکان هەڵە دەبن: فایل نییە، بەکارهێنەر پیت دەنووسێت لە جیاتی ژمارە، دابەشی دەکەیت بەسەر سفر. **Exception** ڕێگای جاڤایە بۆ ووتنی «شتێک هەڵەیە». بە [[try / catch]] چارەسەری دەکەیت و پرۆگرامەکەت بەردەوام دەبێت لە جیاتی ئەوەی بوەستێت.`),
+ ex:[
+  {title:B('try, catch, finally','try و catch و finally'),inMain:true,out:`Bad index!\nAlways runs`,rows:[
+   [`try {`,`Put risky code inside [[try]]. If something goes wrong, Java jumps out of it immediately.`,`کۆدی مەترسیدار لەناو [[try]] دابنێ. ئەگەر شتێک هەڵە بوو، جاڤا یەکسەر لێی دەردەچێت.`],
+   [`    int[] nums = {1, 2, 3};\n    System.out.println(nums[5]);`,`Index 5 does not exist in a 3-element array, so an [[ArrayIndexOutOfBoundsException]] is thrown here.`,`index 5 لە ئارەییەکی 3 توخمیدا نییە، بۆیە لێرە [[ArrayIndexOutOfBoundsException]] فڕێ دەدرێت.`],
+   [`    System.out.println("Not reached");`,`This line is skipped, because the exception already happened above.`,`ئەم دێڕە دەبوورێت، چونکە ئێکسێپشنەکە پێشتر ڕوویداوە.`],
+   [`} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println("Bad index!");`,`[[catch]] handles that specific kind of error. The variable [[e]] holds details about it.`,`[[catch]] ئەو جۆرە هەڵەیە چارەسەر دەکات. گۆڕاوی [[e]] وردەکارییەکانی لەبارەیەوە هەڵدەگرێت.`],
+   [`} finally {\n    System.out.println("Always runs");\n}`,`[[finally]] runs no matter what: with or without an exception. Good for cleanup work such as closing files.`,`[[finally]] هەمیشە جێبەجێ دەبێت: چ ئێکسێپشن هەبێت چ نا. بۆ کاری پاککردنەوە باشە، وەک داخستنی فایل.`]
+  ]},
+  {title:B('Your own exception','Exceptionی خۆت'),inMain:false,out:`Registered!\nError: Must be 18+`,rows:[
+   [`class AgeException extends Exception {\n    AgeException(String message) {\n        super(message);\n    }\n}`,`A **custom exception**: extend [[Exception]] and pass a message to the parent.`,`**Exceptionی تایبەت**: [[Exception]] [[extends]] بکە و پەیامێک بدە بە دایک.`],
+   [`public class Main {\n    static void register(int age) throws AgeException {`,`[[throws]] warns callers: "this method might throw an AgeException, be ready".`,`[[throws]] ئاگادار دەکاتەوە: «ئەم میسۆدە لەوانەیە AgeException فڕێ بدات، ئامادە بە».`],
+   [`        if (age < 18) {\n            throw new AgeException("Must be 18+");\n        }\n        System.out.println("Registered!");\n    }`,`[[throw]] creates and launches the exception. If the age is fine, the method finishes normally.`,`[[throw]] ئێکسێپشنەکە دروست دەکات و دەیخاتە کار. ئەگەر تەمەن گونجاو بێت، میسۆدەکە بە ئاسایی تەواو دەبێت.`],
+   [`    public static void main(String[] args) {\n        try {\n            register(20);\n            register(15);`,`The first call succeeds. The second one throws, so we jump to [[catch]].`,`بانگکردنی یەکەم سەرکەوتوو دەبێت. دووەم فڕێ دەدات، بۆیە دەچینە [[catch]].`],
+   [`        } catch (AgeException e) {\n            System.out.println("Error: " + e.getMessage());\n        }\n    }\n}`,`[[getMessage()]] returns the text we passed to the exception.`,`[[getMessage()]] ئەو نووسینە دەگەڕێنێتەوە کە بە ئێکسێپشنەکەمان دا.`]
+  ]}
+ ],
+ pts:[
+  B(`Catch the most specific exception you can. Avoid empty [[catch]] blocks: silent errors are the hardest to fix.`,`تایبەتترین ئێکسێپشن بگرە کە دەتوانیت. [[catch]]ی بەتاڵ مەنووسە: هەڵەی بێدەنگ سەختترینە بۆ چاککردن.`),
+  B(`Common ones: [[NullPointerException]], [[NumberFormatException]] (from [[Integer.parseInt("abc")]]), [[ArithmeticException]] (divide by zero).`,`باوەکان: [[NullPointerException]]، [[NumberFormatException]] (لە [[Integer.parseInt("abc")]]ەوە)، [[ArithmeticException]] (دابەشکردن بەسەر سفر).`)
+ ],
+ lab:{title:B('Make your code crash-proof','کۆدەکەت بێ-وەستان بکە'),
+  tasks:[
+   B(`Divide 10 by 0 inside [[try]] and catch the [[ArithmeticException]].`,`10 دابەش بکە بەسەر 0 لەناو [[try]] و [[ArithmeticException]] بگرە.`),
+   B(`Convert the text "12x" with [[Integer.parseInt]] and catch the [[NumberFormatException]].`,`تێکستی "12x" بکە بە ژمارە بە [[Integer.parseInt]] و [[NumberFormatException]] بگرە.`),
+   B(`Add a [[finally]] block that prints "Done".`,`بلۆکی [[finally]] زیاد بکە کە "Done" چاپ بکات.`)
+  ],
+  hint:B(`Each risky operation goes in its own [[try]] so one error does not hide the other.`,`هەر کارێکی مەترسیدار لە [[try]]ی خۆیدا دابنێ تا یەک هەڵە ئەوی تر نەشارێتەوە.`),
+  sol:{inMain:true,top:[],code:`try {
+    int r = 10 / 0;
+    System.out.println(r);
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+try {
+    int n = Integer.parseInt("12x");
+    System.out.println(n);
+} catch (NumberFormatException e) {
+    System.out.println("Not a number: " + e.getMessage());
+} finally {
+    System.out.println("Done");
+}`}}
+});
+
+/* ───────── 13. COLLECTIONS ───────── */
+L({
+ id:'coll', lvl:2, min:40, en:'Collections: ArrayList and HashMap', ku:'کۆمەڵەکان: ArrayList و HashMap',
+ idea:B(
+  `Arrays have a fixed size. The **Collections Framework** gives you flexible containers that grow and shrink. Choosing the right one is a big part of writing professional Java.`,
+  `ئارەی قەبارەیەکی جێگیری هەیە. **Collections Framework** کۆنتەینەری نەرم دەدات کە گەورە و بچووک دەبن. هەڵبژاردنی ئەوەی دروستە بەشێکی گەورەی نووسینی جاڤای پیشەییە.`),
+ table:{title:B('Which one should I use?','کامیان بەکاربهێنم؟'),rows:[
+  [`ArrayList`,`An ordered list. Allows duplicates. Access by index.`,`لیستێکی ڕیزکراو. دووبارە ڕێگەپێدراوە. دەستپێگەیشتن بە index.`],
+  [`HashSet`,`A group of unique values. No duplicates, no order.`,`گروپێک لە بەهای تاک. دووبارە نییە، ڕیزبەندی نییە.`],
+  [`HashMap`,`Key → value pairs, like a dictionary. Fast lookup by key.`,`جووتی کلیل ← بەها، وەک فەرهەنگ. گەڕانی خێرا بە کلیل.`]
+ ]},
+ ex:[
+  {title:B('ArrayList','ArrayList'),inMain:true,out:`2\nDana\n- Aram\n- Dana`,rows:[
+   [`import java.util.ArrayList;`,`Import the class before using it.`,`پێش بەکارهێنان کڵاسەکە import بکە.`,'top'],
+   [`ArrayList<String> names = new ArrayList<>();`,`A list that holds Strings. [[<String>]] is a **generic**: the list accepts only that type. The empty [[<>]] on the right lets Java infer it.`,`لیستێک کە String هەڵدەگرێت. [[<String>]] **generic** ە: لیستەکە تەنها ئەو جۆرە قبوڵ دەکات. [[<>]]ی بەتاڵ لای ڕاست وا دەکات جاڤا خۆی بیزانێت.`],
+   [`names.add("Aram");\nnames.add("Shilan");\nnames.add("Dana");`,`[[add]] appends an element to the end. The list grows automatically.`,`[[add]] توخمێک لە کۆتاییەوە زیاد دەکات. لیستەکە خۆکارانە گەورە دەبێت.`],
+   [`names.remove("Shilan");`,`Removes that element. The list becomes [Aram, Dana].`,`ئەو توخمە لادەبات. لیستەکە دەبێتە [Aram, Dana].`],
+   [`System.out.println(names.size());`,`Number of elements (not [[length]] as in arrays): 2.`,`ژمارەی توخمەکان (نەک [[length]] وەک ئارەی): 2.`],
+   [`System.out.println(names.get(1));`,`Element at index 1: Dana.`,`توخمی index 1: Dana.`],
+   [`for (String n : names) {\n    System.out.println("- " + n);\n}`,`For-each works on collections too.`,`for-each لەسەر کۆمەڵەکانیش کاردەکات.`]
+  ]},
+  {title:B('HashMap','HashMap'),inMain:true,out:`21\nfalse\n2`,rows:[
+   [`import java.util.HashMap;`,`Import the class.`,`کڵاسەکە import بکە.`,'top'],
+   [`HashMap<String, Integer> ages = new HashMap<>();`,`A map from [[String]] keys to [[Integer]] values. Generics use wrapper classes ([[Integer]], [[Double]]) instead of [[int]], [[double]].`,`نەخشەیەک لە کلیلی [[String]] بۆ بەهای [[Integer]]. Generic کڵاسی wrapper ([[Integer]]، [[Double]]) بەکاردێنێت لە جیاتی [[int]]، [[double]].`],
+   [`ages.put("Aram", 20);\nages.put("Dana", 22);`,`[[put]] stores a key and its value.`,`[[put]] کلیلێک و بەهاکەی هەڵدەگرێت.`],
+   [`ages.put("Aram", 21);`,`Using an existing key replaces its value: Aram is now 21.`,`بەکارهێنانی کلیلێکی هەبوو بەهاکەی دەگۆڕێت: Aram ئێستا 21 ە.`],
+   [`System.out.println(ages.get("Aram"));`,`Looks up by key: 21.`,`بە کلیل دەگەڕێت: 21.`],
+   [`System.out.println(ages.containsKey("Zana"));`,`Checks if a key exists: false.`,`دەپشکنێت ئایا کلیلێک هەیە: false.`],
+   [`System.out.println(ages.size());`,`Number of pairs: 2. A HashMap does not guarantee any order when you loop over it.`,`ژمارەی جووتەکان: 2. HashMap هیچ ڕیزبەندییەک زامن ناکات کاتێک پێیدا دەخولێیتەوە.`]
+  ]}
+ ],
+ pts:[
+  B(`Declare using the interface type when you can: [[List<String> names = new ArrayList<>();]]. It makes your code flexible.`,`کاتێک دەتوانیت بە جۆری ئینتەرفەیس ڕایبگەیەنە: [[List<String> names = new ArrayList<>();]]. کۆدەکەت نەرم دەکات.`),
+  B(`Need unique items? Use [[HashSet]]. Need a sorted map? Use [[TreeMap]].`,`بەهای تاکت دەوێت؟ [[HashSet]] بەکاربهێنە. نەخشەی ڕیزکراوت دەوێت؟ [[TreeMap]] بەکاربهێنە.`)
+ ],
+ lab:{title:B('Lists, phone books and word counts','لیست، پەرتووکی تەلەفۆن و ژمارەی وشە'),
+  tasks:[
+   B(`Put three numbers in an [[ArrayList<Integer>]] and print their sum.`,`سێ ژمارە لە [[ArrayList<Integer>]] دابنێ و کۆکەیان چاپ بکە.`),
+   B(`Make a phone book: a [[HashMap<String, String>]] from name to number, then look someone up.`,`پەرتووکی تەلەفۆن دروست بکە: [[HashMap<String, String>]] لە ناوەوە بۆ ژمارە، پاشان کەسێک بدۆزەرەوە.`),
+   B(`Count how many times each word appears in "to be or not to be".`,`بژمێرە هەر وشەیەک چەند جار لە "to be or not to be" دەرکەوتووە.`)
+  ],
+  hint:B(`For counting: [[count.put(w, count.getOrDefault(w, 0) + 1);]]`,`بۆ ژماردن: [[count.put(w, count.getOrDefault(w, 0) + 1);]]`),
+  sol:{inMain:true,top:[`import java.util.ArrayList;`,`import java.util.HashMap;`],code:`ArrayList<Integer> nums = new ArrayList<>();
+nums.add(4);
+nums.add(8);
+nums.add(15);
+int sum = 0;
+for (int n : nums) {
+    sum += n;
+}
+System.out.println("Sum: " + sum);
+HashMap<String, String> book = new HashMap<>();
+book.put("Aram", "0750 111 2233");
+System.out.println(book.get("Aram"));
+String sentence = "to be or not to be";
+HashMap<String, Integer> count = new HashMap<>();
+for (String w : sentence.split(" ")) {
+    count.put(w, count.getOrDefault(w, 0) + 1);
+}
+System.out.println(count.get("to"));`}}
+});
+
+/* ───────── 14. LAMBDAS & STREAMS ───────── */
+L({
+ id:'streams', lvl:2, min:40, en:'Lambdas and Streams', ku:'Lambda و Stream',
+ idea:B(
+  `Modern Java lets you describe WHAT you want instead of writing every loop by hand. A **lambda** is a short anonymous function: [[n -> n * 2]] reads "n goes to n times 2". A **stream** is a pipeline: take a collection, filter it, transform it, and collect the result.`,
+  `جاڤای مۆدێرن وا دەکات وەسفی ئەوە بکەیت کە چیت دەوێت، لە جیاتی نووسینی هەموو لووپێک بە دەست. **Lambda** فەنکشنێکی کورتی بێ ناوە: [[n -> n * 2]] دەخوێنرێتەوە «n دەبێت بە n جار 2». **Stream** بۆریەکە: کۆمەڵەیەک وەرگرە، فیلتەری بکە، بیگۆڕە، و ئەنجامەکە کۆبکەرەوە.`),
+ ex:[
+  {title:B('filter, map, collect','filter و map و collect'),inMain:true,out:`[4, 16, 36]\n21\n1 2 3 4 5 6 `,rows:[
+   [`import java.util.List;\nimport java.util.stream.Collectors;`,`The list interface and the [[Collectors]] helper.`,`ئینتەرفەیسی لیست و یارمەتیدەری [[Collectors]].`,'top'],
+   [`List<Integer> nums = List.of(1, 2, 3, 4, 5, 6);`,`[[List.of]] creates a fixed, read-only list.`,`[[List.of]] لیستێکی جێگیر و تەنها-خوێندنەوە دروست دەکات.`],
+   [`List<Integer> evenSquares = nums.stream()`,`[[.stream()]] opens the pipeline over the list.`,`[[.stream()]] بۆریەکە لەسەر لیستەکە دەکاتەوە.`],
+   [`    .filter(n -> n % 2 == 0)`,`Keeps only elements for which the lambda returns true: 2, 4, 6.`,`تەنها ئەو توخمانە دەهێڵێتەوە کە lambdaکە true دەگەڕێنێتەوە بۆیان: 2، 4، 6.`],
+   [`    .map(n -> n * n)`,`Transforms each element: 4, 16, 36.`,`هەر توخمێک دەگۆڕێت: 4، 16، 36.`],
+   [`    .collect(Collectors.toList());`,`Gathers the results into a new list. The whole chain ends with [[;]].`,`ئەنجامەکان لە لیستێکی نوێدا کۆدەکاتەوە. هەموو زنجیرەکە بە [[;]] کۆتایی دێت.`],
+   [`System.out.println(evenSquares);`,`Prints [4, 16, 36].`,`[4, 16, 36] چاپ دەکات.`],
+   [`int total = nums.stream().mapToInt(n -> n).sum();`,`[[mapToInt]] turns the stream into numbers so you can call [[sum()]]. Total: 21.`,`[[mapToInt]] ستریمەکە دەکات بە ژمارە تا بتوانیت [[sum()]] بانگ بکەیت. کۆ: 21.`],
+   [`System.out.println(total);`,`Prints 21.`,`21 چاپ دەکات.`],
+   [`nums.forEach(n -> System.out.print(n + " "));`,`[[forEach]] runs the lambda for every element. A lambda replaces a whole loop.`,`[[forEach]] lambdaکە بۆ هەر توخمێک جێبەجێ دەکات. Lambda لووپێکی تەواو دەگۆڕێت.`]
+  ]},
+  {title:B('Sorting with lambdas','ڕیزکردن بە lambda'),inMain:true,out:`[kiwi, apple, banana]\n[apple, banana, kiwi]`,rows:[
+   [`import java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;`,`Imports we need.`,`ئەو importانەی پێویستمانن.`,'top'],
+   [`List<String> words = new ArrayList<>(List.of("banana", "kiwi", "apple"));`,`[[List.of]] is read-only, so we copy it into an [[ArrayList]] that we can sort.`,`[[List.of]] تەنها-خوێندنەوەیە، بۆیە کۆپی دەکەین بۆ [[ArrayList]]ێک کە بتوانین ڕیزی بکەین.`],
+   [`words.sort((a, b) -> a.length() - b.length());`,`The lambda compares two words. A negative result means [[a]] goes first. Shortest word first.`,`Lambdaکە دوو وشە بەراورد دەکات. ئەنجامی نەرێنی واتە [[a]] یەکەمە. کورتترین وشە یەکەم.`],
+   [`System.out.println(words);`,`Prints [kiwi, apple, banana].`,`[kiwi, apple, banana] چاپ دەکات.`],
+   [`words.sort(Comparator.naturalOrder());`,`Ready-made comparators exist too: alphabetical order.`,`بەراوردکەری ئامادەکراویش هەیە: ڕیزبەندی ئەلفوبێ.`],
+   [`System.out.println(words);`,`Prints [apple, banana, kiwi].`,`[apple, banana, kiwi] چاپ دەکات.`]
+  ]}
+ ],
+ pts:[
+  B(`Streams do not change the original list. They produce a new result.`,`Stream لیستە ڕەسەنەکە ناگۆڕێت. ئەنجامێکی نوێ دروست دەکات.`),
+  B(`A method reference is a shortcut: [[String::toUpperCase]] means [[s -> s.toUpperCase()]].`,`Method reference کورتکراوەیە: [[String::toUpperCase]] واتە [[s -> s.toUpperCase()]].`),
+  B(`Modern Java also has [[record Point(int x, int y) {}]]: one line gives you a class with fields, constructor, getters and [[toString]].`,`جاڤای مۆدێرن [[record Point(int x, int y) {}]]ی هەیە: یەک دێڕ کڵاسێک دەدات بە فیڵد، کۆنستراکتەر، getter و [[toString]].`)
+ ],
+ lab:{title:B('Filter and average','فیلتەر و تێکڕا'),
+  tasks:[
+   B(`From a list of names, keep only those starting with "A".`,`لە لیستێکی ناوەکان، تەنها ئەوانە بهێڵەرەوە کە بە "A" دەست پێدەکەن.`),
+   B(`Convert the remaining names to upper case and print the list and its size.`,`ناوە ماوەکان بکە بە پیتی گەورە و لیستەکە و قەبارەکەی چاپ بکە.`),
+   B(`From a list of marks, compute the average with a stream.`,`لە لیستێکی نمرە، تێکڕاکە بە stream بژمێرە.`)
+  ],
+  hint:B(`Use [[.filter(n -> n.startsWith("A"))]] and [[.map(String::toUpperCase)]]. For the average: [[.mapToInt(m -> m).average().orElse(0)]].`,`[[.filter(n -> n.startsWith("A"))]] و [[.map(String::toUpperCase)]] بەکاربهێنە. بۆ تێکڕا: [[.mapToInt(m -> m).average().orElse(0)]].`),
+  sol:{inMain:true,top:[`import java.util.List;`,`import java.util.stream.Collectors;`],code:`List<String> names = List.of("Aram", "Shilan", "Ava", "Dana", "Ari");
+List<String> result = names.stream()
+    .filter(n -> n.startsWith("A"))
+    .map(String::toUpperCase)
+    .collect(Collectors.toList());
+System.out.println(result);
+System.out.println(result.size());
+List<Integer> marks = List.of(70, 85, 90);
+double avg = marks.stream().mapToInt(m -> m).average().orElse(0);
+System.out.println(avg);`}}
+});
+
+/* ───────── 15. FINAL PROJECT ───────── */
+L({
+ id:'project', lvl:2, min:60, en:'Final project: Student Manager', ku:'پرۆژەی کۆتایی: بەڕێوەبەری خوێندکار',
+ idea:B(
+  `Time to combine everything: classes, methods, [[ArrayList]], [[Scanner]], a [[while]] loop, [[switch]] and exception handling. You will read a real program the way a professional does: top to bottom, one piece at a time.`,
+  `کاتی ئەوەیە هەموو شتێک تێکەڵ بکەین: کڵاس، میسۆد، [[ArrayList]]، [[Scanner]]، لووپی [[while]]، [[switch]] و چارەسەرکردنی هەڵە. پرۆگرامێکی ڕاستەقینە دەخوێنیتەوە وەک پرۆفێشناڵێک: لە سەرەوە بۆ خوارەوە، پارچەیەک لە دوای پارچەیەک.`),
+ ex:[{title:B('A menu-driven console app','ئەپی کۆنسۆڵ بە لیستی هەڵبژاردن'),inMain:false,out:`1) Add  2) List  3) Average  0) Exit
+1
+Name: Aram
+Score (0-100): 90
+Added!
+
+1) Add  2) List  3) Average  0) Exit
+2
+Aram - 90
+
+1) Add  2) List  3) Average  0) Exit
+0
+Bye!`,rows:[
+  [`import java.util.ArrayList;\nimport java.util.Scanner;`,`Two tools: a growing list and keyboard input (lessons 13 and 4).`,`دوو ئامراز: لیستێکی گەورەبوو و وەرگرتنی کیبۆرد (وانەی 13 و 4).`,'top'],
+  [``,null,null],
+  [`class Student {\n    String name;\n    int score;\n\n    Student(String name, int score) {\n        this.name = name;\n        this.score = score;\n    }\n}`,`A small class to describe one student (lesson 10).`,`کڵاسێکی بچووک بۆ وەسفکردنی یەک خوێندکار (وانەی 10).`],
+  [``,null,null],
+  [`public class Main {\n    static ArrayList<Student> students = new ArrayList<>();`,`One shared list of all students. [[static]] makes it belong to the class, so every method can use it.`,`یەک لیستی هاوبەش بۆ هەموو خوێندکارەکان. [[static]] وا دەکات هی کڵاسەکە بێت، بۆیە هەموو میسۆدێک دەتوانێت بەکاری بهێنێت.`],
+  [``,null,null],
+  [`    static void addStudent(Scanner in) {\n        System.out.print("Name: ");\n        String name = in.nextLine();\n        System.out.print("Score (0-100): ");`,`A method that receives the [[Scanner]] as a parameter (lesson 9), then asks for the name and the score.`,`میسۆدێک کە [[Scanner]] وەک پارامیتەر وەردەگرێت (وانەی 9)، پاشان ناو و نمرە دەپرسێت.`],
+  [`        try {\n            int score = Integer.parseInt(in.nextLine());\n            students.add(new Student(name, score));\n            System.out.println("Added!");\n        } catch (NumberFormatException e) {\n            System.out.println("Score must be a number.");\n        }\n    }`,`We read the score as text and convert it inside [[try]]. If the user types letters, we catch the error instead of crashing (lesson 12). Reading a whole line with [[nextLine()]] also avoids the leftover-Enter problem.`,`نمرەکە وەک تێکست دەخوێنینەوە و لەناو [[try]] دەیگۆڕین. ئەگەر بەکارهێنەر پیت بنووسێت، هەڵەکە دەگرین لە جیاتی ئەوەی پرۆگرامەکە بوەستێت (وانەی 12). خوێندنەوەی هەموو دێڕەکە بە [[nextLine()]] کێشەی Enterی ماوەش نامێنێت.`],
+  [``,null,null],
+  [`    static void showAll() {\n        if (students.isEmpty()) {\n            System.out.println("No students yet.");\n            return;\n        }\n        for (Student s : students) {\n            System.out.println(s.name + " - " + s.score);\n        }\n    }`,`Lists everyone. The early [[return]] exits the method when the list is empty, so the loop below is skipped.`,`هەموو کەسێک لیست دەکات. [[return]]ی زوو لە میسۆدەکە دەردەچێت ئەگەر لیستەکە بەتاڵ بێت، بۆیە لووپی خوارەوە دەبوورێت.`],
+  [``,null,null],
+  [`    static void showAverage() {\n        if (students.isEmpty()) {\n            System.out.println("No data.");\n            return;\n        }\n        double total = 0;\n        for (Student s : students) {\n            total += s.score;\n        }\n        System.out.println("Average: " + total / students.size());\n    }`,`Adds up all scores and divides by the number of students. [[total]] is a [[double]], so the division keeps decimals.`,`هەموو نمرەکان کۆ دەکاتەوە و دابەشی دەکات بەسەر ژمارەی خوێندکارەکان. [[total]] [[double]] ە، بۆیە دابەشکردنەکە بەشی دەیی دەهێڵێتەوە.`],
+  [``,null,null],
+  [`    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        boolean running = true;`,`Program start. [[running]] is a flag that controls the main loop.`,`دەستپێکی پرۆگرام. [[running]] ئاڵایەکە کە لووپی سەرەکی کۆنترۆڵ دەکات.`],
+  [`        while (running) {\n            System.out.println("\\n1) Add  2) List  3) Average  0) Exit");\n            String choice = in.nextLine();`,`Show the menu again and again until the user exits (lesson 6), then read the choice.`,`لیستی هەڵبژاردن دووبارە و دووبارە پیشان بدە تا بەکارهێنەر دەردەچێت (وانەی 6)، پاشان هەڵبژاردنەکە بخوێنەرەوە.`],
+  [`            switch (choice) {\n                case "1" -> addStudent(in);\n                case "2" -> showAll();\n                case "3" -> showAverage();\n                case "0" -> running = false;\n                default -> System.out.println("Unknown option");\n            }`,`A [[switch]] sends each choice to the right method (lesson 5). Choosing 0 sets [[running]] to false, which ends the loop.`,`[[switch]] هەر هەڵبژاردنێک دەنێرێت بۆ میسۆدی دروست (وانەی 5). هەڵبژاردنی 0 [[running]] دەکات بە false، ئەمەش لووپەکە کۆتایی پێدەهێنێت.`],
+  [`        }\n        System.out.println("Bye!");\n    }\n}`,`After the loop ends, say goodbye and finish.`,`دوای تەواوبوونی لووپەکە، ماڵئاوایی بکە و کۆتایی بهێنە.`]
+ ]}],
+ pts:[
+  B(`Professional habit: small methods, clear names, validate every input, and never trust the user to type the right thing.`,`خووی پرۆفێشناڵ: میسۆدی بچووک، ناوی ڕوون، هەموو چوونەژوورەوەیەک بپشکنە، و هەرگیز متمانە مەکە بەوەی بەکارهێنەر شتی دروست دەنووسێت.`)
+ ],
+ lab:{title:B('Extend the project','پرۆژەکە پەرە پێبدە'),
+  tasks:[
+   B(`Add menu option 4: search a student by name (ignore upper/lower case).`,`هەڵبژاردنی 4 بۆ لیستەکە زیاد بکە: گەڕان بۆ خوێندکارێک بە ناو (پیتی گەورە/بچووک فەرامۆش بکە).`),
+   B(`Add option 5: show the student with the highest score.`,`هەڵبژاردنی 5 زیاد بکە: خوێندکاری بەرزترین نمرە پیشان بدە.`),
+   B(`Reject scores outside 0–100 (bonus: use your own exception class).`,`نمرەی دەرەوەی 0–100 ڕەت بکەرەوە (بۆنس: کڵاسی ئێکسێپشنی خۆت بەکاربهێنە).`),
+   B(`Bonus: sort students by score with a lambda before listing them.`,`بۆنس: پێش لیستکردنیان، خوێندکارەکان بە lambda بەگوێرەی نمرە ڕیز بکە.`)
+  ],
+  hint:B(`Compare text with [[equalsIgnoreCase]]. For the best student, keep a variable [[best]] and replace it whenever you find a higher score.`,`تێکست بە [[equalsIgnoreCase]] بەراورد بکە. بۆ باشترین خوێندکار، گۆڕاوێکی [[best]] بهێڵەرەوە و هەر کاتێک نمرەیەکی بەرزتر دۆزیتەوە بیگۆڕە.`),
+  sol:{inMain:false,snippet:true,top:[],code:`static void findStudent(Scanner in) {
+    System.out.print("Search name: ");
+    String q = in.nextLine();
+    boolean found = false;
+    for (Student s : students) {
+        if (s.name.equalsIgnoreCase(q)) {
+            System.out.println(s.name + " - " + s.score);
+            found = true;
+        }
+    }
+    if (!found) {
+        System.out.println("Not found.");
+    }
+}
+
+static void showBest() {
+    if (students.isEmpty()) {
+        System.out.println("No data.");
+        return;
+    }
+    Student best = students.get(0);
+    for (Student s : students) {
+        if (s.score > best.score) {
+            best = s;
+        }
+    }
+    System.out.println("Best: " + best.name + " (" + best.score + ")");
+}
+
+// Bonus: sort by score, highest first
+students.sort((a, b) -> b.score - a.score);`}},
+ roadmap:[
+  B('Multithreading','فرە-تێل (Multithreading)'),B('File I/O','خوێندنەوە و نووسینی فایل'),B('JDBC and SQL','JDBC و SQL'),B('Git and GitHub','Git و GitHub'),B('JUnit testing','تاقیکردنەوە بە JUnit'),B('Maven / Gradle','Maven / Gradle'),B('Spring Boot','Spring Boot')
+ ]
+});
+
+LESSONS.forEach((l,i)=>l.n=i+1);
+/* ═════════ ENGINE ═════════ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,(m,a)=>`<code dir="ltr">${a.trim()}</code>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const bi=(en,ku)=>`<span class="en">${fmt(en)}</span><span class="ku" dir="rtl" lang="ckb">${fmt(ku)}</span>`;
+const pair=(o,cls='')=>`<div class="pair ${cls}"><div class="en">${fmt(o.en)}</div><div class="ku" dir="rtl" lang="ckb">${fmt(o.ku)}</div></div>`;
+const LV=[{en:'Beginner',ku:'سەرەتایی'},{en:'Intermediate',ku:'ناوەند'},{en:'Professional',ku:'پیشەیی'}];
+
+/* state */
+const KEY='javacourse:v1';
+let state={done:{},labs:{},lang:'both',theme:null};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+/* 21-ray sun (the Kurdish sun as brand mark) */
+function sun(sz){
+  let r='';
+  for(let i=0;i<21;i++){r+=`<line x1="50" y1="5" x2="50" y2="21" transform="rotate(${(i*360/21).toFixed(2)} 50 50)"/>`}
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><g stroke="currentColor" stroke-width="5" stroke-linecap="round">${r}</g><circle cx="50" cy="50" r="23" fill="currentColor"/></svg>`;
+}
+
+/* syntax highlighter */
+const KW=new Set('abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new package private protected public return short static super switch this throw throws try void while var null true false'.split(' '));
+function hl(src){
+  const re=/(\/\/.*)|("(?:[^"\\]|\\.)*")|('(?:[^'\\]|\\.)*')|(\b\d[\d_]*(?:\.\d+)?[LfFd]?\b)|(@\w+)|([A-Za-z_$][\w$]*)/g;
+  let out='',last=0,m;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(last,m.index));
+    const t=m[0];let c='';
+    if(m[1])c='c';else if(m[2]||m[3])c='s';else if(m[4])c='n';else if(m[5])c='a';
+    else if(KW.has(t))c='k';else if(/^[A-Z]/.test(t))c='t';else if(src[re.lastIndex]==='(')c='f';
+    out+=c?`<span class="tk-${c}">${esc(t)}</span>`:esc(t);
+    last=re.lastIndex;
+  }
+  return out+esc(src.slice(last));
+}
+
+/* code windows */
+let COPY=[];
+function buildFull(ex){
+  if(ex.snippet)return ex.rows.map(r=>r[0]).join('\n');
+  const top=ex.rows.filter(r=>r[3]==='top').map(r=>r[0]);
+  const body=ex.rows.filter(r=>r[3]!=='top').map(r=>r[0]).join('\n').replace(/^\n+/,'');
+  const t=top.length?top.join('\n')+'\n\n':'';
+  if(!ex.inMain)return t+body+'\n';
+  return t+'public class Main {\n    public static void main(String[] args) {\n'+body.split('\n').map(l=>l?'        '+l:l).join('\n')+'\n    }\n}\n';
+}
+function solEx(sol){
+  const rows=sol.top.map(t=>[t,null,null,'top']);
+  if(sol.top.length)rows.push(['',null,null]);
+  rows.push([sol.code,null,null]);
+  return {inMain:sol.inMain,snippet:sol.snippet,rows};
+}
+function ideHTML(ex){
+  COPY.push(buildFull(ex));
+  const ci=COPY.length-1;let n=0;
+  const rows=ex.rows.map(r=>{
+    const code=r[0].split('\n').map(l=>{n++;return `<div class="cl"><span class="no">${n}</span><span class="src">${hl(l)}</span></div>`}).join('');
+    const note=r[1]?`<div class="note pair"><div class="en">${fmt(r[1])}</div><div class="ku" dir="rtl" lang="ckb">${fmt(r[2])}</div></div>`:'';
+    return `<div class="row${r[0]===''?' blank':''}"><div class="code">${code}</div>${note}</div>`;
+  }).join('');
+  const out=ex.out!=null?`<div class="term"><div class="term-h">${bi('Output','دەرچوو')}</div><pre>${esc(ex.out)}</pre></div>`:'';
+  return `<figure class="ide"><div class="ide-bar"><span class="dots"><i></i><i></i><i></i></span><span class="fname">${ex.snippet?'snippet':'Main.java'}</span><button class="copy" type="button" data-copy="${ci}">${bi('Copy','لەبەرگرتنەوە')}</button></div>${rows}${out}</figure>`;
+}
+
+/* views */
+const main=$('#main'),side=$('#side'),shell=$('#shell');
+
+function renderSide(cur){
+  let h=`<a class="li" href="#/" style="grid-template-columns:1.9rem 1fr"><span class="n">⌂</span><span class="t"><span class="en">Course map</span><span class="ku" dir="rtl" lang="ckb">نەخشەی کۆرس</span></span></a>`;
+  LV.forEach((lv,k)=>{
+    h+=`<div class="g-title"><span class="en">${lv.en}</span><span class="ku" dir="rtl" lang="ckb">${lv.ku}</span></div>`;
+    LESSONS.filter(l=>l.lvl===k).forEach(l=>{
+      h+=`<a class="li" href="#/l/${l.id}"${l.id===cur?' aria-current="page"':''}><span class="n">${l.n}</span><span class="t"><span class="en">${esc(l.en)}</span><span class="ku" dir="rtl" lang="ckb">${esc(l.ku)}</span></span><span class="ok${state.done[l.id]?' on':''}">✓</span></a>`;
+    });
+  });
+  side.innerHTML=h;
+}
+function updateBar(){
+  const d=LESSONS.filter(l=>state.done[l.id]).length;
+  $('#barfill').style.width=(d/LESSONS.length*100)+'%';
+}
+
+const DEMO={inMain:true,out:'Hello, Kurdistan!',rows:[
+  [`String name = "Kurdistan";`,`Stores a piece of text in a variable called [[name]].`,`پارچە نووسینێک هەڵدەگرێت لە گۆڕاوێک بە ناوی [[name]].`],
+  [`System.out.println("Hello, " + name + "!");`,`Prints it on the screen. Every line in this course is explained like this, in both languages.`,`لەسەر شاشە چاپی دەکات. هەموو دێڕێکی ئەم کۆرسە بەم شێوەیە شی دەکرێتەوە، بە هەردوو زمان.`]
+]};
+
+function renderHome(){
+  const nextL=LESSONS.find(l=>!state.done[l.id])||LESSONS[0];
+  const started=Object.values(state.done).some(Boolean);
+  const toc=LV.map((lv,k)=>`<div><h2 class="sec">${bi(lv.en,lv.ku)}</h2>${LESSONS.filter(l=>l.lvl===k).map(l=>`<a class="toc-row" href="#/l/${l.id}"><span class="tn">${l.n}</span><span class="tt"><span class="en">${esc(l.en)}</span><span class="ku" dir="rtl" lang="ckb">${esc(l.ku)}</span></span><span class="tm">${l.min} min</span><span class="ok${state.done[l.id]?' on':''}">✓</span></a>`).join('')}</div>`).join('');
+  main.innerHTML=`<div class="wrap">
+  <section class="hero">
+    <div class="sunbig">${sun(300)}</div>
+    <div class="pair">
+      <div class="en"><h1>Learn Java from zero, one line at a time.</h1><p class="lead">${LESSONS.length} lessons take you from Hello, World! to lambdas and streams. Every line of code is explained in English and Kurdish, and every lesson ends with a lab you can try yourself.</p></div>
+      <div class="ku" dir="rtl" lang="ckb"><h1>جاڤا لە سفرەوە فێربە، دێڕ بە دێڕ.</h1><p class="lead">${LESSONS.length} وانە لە یەکەم پرۆگرامەوە (Hello, World!) دەتبەن بۆ lambda و stream. هەموو دێڕێکی کۆد بە ئینگلیزی و کوردی شی دەکرێتەوە، و هەر وانەیەک بە لابێک کۆتایی دێت کە خۆت تاقی بکەیتەوە.</p></div>
+    </div>
+    <div class="cta"><a class="btn pri" href="#/l/${nextL.id}">${started?bi('Continue: '+nextL.en,'بەردەوامبە: '+nextL.ku):bi('Start lesson 1','دەست بکە بە وانەی 1')}</a></div>
+    ${ideHTML(DEMO)}
+    ${pair(B('Tip: use the switch at the top to show English only, Kurdish only, or both. Your progress is saved in this browser.','ئامۆژگاری: بە دوگمەی سەرەوە دەتوانیت تەنها ئینگلیزی، تەنها کوردی، یان هەردووکیان پیشان بدەیت. پێشکەوتنەکەت لەم وێبگەڕە هەڵدەگیرێت.'),'lead')}
+  </section>
+  <section class="toc">${toc}</section>
+  </div>`;
+}
+
+function renderLesson(id){
+  const i=LESSONS.findIndex(l=>l.id===id),l=LESSONS[i],prev=LESSONS[i-1],next=LESSONS[i+1],lv=LV[l.lvl];
+  let h=`<article class="wrap"><header class="lh">
+    <div class="meta"><span class="pill lv${l.lvl}">${bi(lv.en,lv.ku)}</span><span>${bi(`Lesson ${l.n} of ${LESSONS.length}`,`وانەی ${l.n} لە ${LESSONS.length}`)}</span><span>${bi(`${l.min} min`,`${l.min} خولەک`)}</span></div>
+    <h1 class="pair"><span class="en">${esc(l.en)}</span><span class="ku" dir="rtl" lang="ckb">${esc(l.ku)}</span></h1></header>
+    <h2 class="sec">${bi('The idea','بیرۆکە')}</h2><div class="idea">${pair(l.idea)}</div>`;
+  if(l.steps){
+    h+=`<h2 class="sec">${bi(l.steps.title.en,l.steps.title.ku)}</h2><ol class="steps">${l.steps.items.map(s=>`<li><div>${pair(s)}${s.cmd?`<div class="cmd">${s.cmd.split('\n').map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`;
+  }
+  if(l.table){
+    h+=`<h2 class="sec">${bi(l.table.title.en,l.table.title.ku)}</h2><div class="tbl">${l.table.rows.map(r=>`<div class="tr"><div class="term">${esc(r[0])}</div><div class="en">${fmt(r[1])}</div><div class="ku" dir="rtl" lang="ckb">${fmt(r[2])}</div></div>`).join('')}</div>`;
+  }
+  h+=`<h2 class="sec">${bi('Code, line by line','کۆد، دێڕ بە دێڕ')}</h2>`;
+  l.ex.forEach((ex,k)=>{
+    const many=l.ex.length>1;
+    h+=`<div class="extitle">${many?bi(`Example ${k+1}: ${ex.title.en}`,`نموونەی ${k+1}: ${ex.title.ku}`):bi(ex.title.en,ex.title.ku)}</div>`;
+    if(ex.inMain)h+=`<div class="inmain">${pair(B('These lines go inside the [[main]] method. The Copy button gives you a complete file you can run.','ئەم دێڕانە دەچنە ناو میسۆدی [[main]]. دوگمەی Copy فایلێکی تەواو دەدات کە دەتوانیت جێبەجێی بکەیت.'))}</div>`;
+    h+=ideHTML(ex);
+  });
+  h+=`<h2 class="sec">${bi('Remember','لەبیرت بێت')}</h2><ul class="pts">${l.pts.map(p=>`<li>${pair(p)}</li>`).join('')}</ul>`;
+  const ls=state.labs[l.id]||[];
+  h+=`<section class="lab"><h2 class="sec">${bi('Lab','لاب')}</h2><div class="labtitle">${pair(l.lab.title)}</div>
+    <p class="tryfirst">${pair(B('Try it yourself first. Open the hint only if you are stuck, and compare with the solution at the end.','سەرەتا خۆت هەوڵ بدە. تەنها ئەگەر گیرت خوارد ئاماژەکە بکەرەوە، و لە کۆتاییدا لەگەڵ چارەسەرەکە بەراوردی بکە.'))}</p>
+    ${l.lab.tasks.map((t,k)=>`<label class="task"><input type="checkbox" data-lab="${l.id}" data-k="${k}"${ls[k]?' checked':''}><span class="box">✓</span><span>${pair(t)}</span></label>`).join('')}
+    <details class="dt"><summary>${bi('Hint','ئاماژە')}</summary><div class="in">${pair(l.lab.hint)}</div></details>
+    <details class="dt"><summary>${bi('Solution','چارەسەر')}</summary><div class="in">${ideHTML(solEx(l.lab.sol))}</div></details>
+  </section>`;
+  if(l.roadmap){
+    h+=`<h2 class="sec">${bi('Where to go next','دواتر بۆ کوێ بڕۆیت')}</h2><p class="lead" style="margin-bottom:1rem">${pair(B('You now know the core of Java. These are the next skills on the road to a professional developer.','ئێستا بنەمای جاڤات زانیوە. ئەمانە شارەزاییەکانی دواترن لە ڕێگای بوونت بە گەشەپێدەری پرۆفێشناڵ.'))}</p><div class="chips">${l.roadmap.map(r=>`<span class="c">${bi(r.en,r.ku)}</span>`).join('')}</div>`;
+  }
+  const done=!!state.done[l.id];
+  h+=`<div class="foot">
+    <a class="btn" href="${prev?'#/l/'+prev.id:'#/'}">${prev?bi('Previous','پێشوو'):bi('Course map','نەخشەی کۆرس')}</a>
+    <button class="btn ${done?'done':'pri'}" id="doneBtn" type="button" data-id="${l.id}">${done?bi('Completed ✓','تەواو بوو ✓'):bi('Mark lesson complete','وانەکە تەواو بکە')}</button>
+    <a class="btn" href="${next?'#/l/'+next.id:'#/'}">${next?bi('Next lesson','وانەی دواتر'):bi('Course map','نەخشەی کۆرس')}</a>
+  </div></article>`;
+  main.innerHTML=h;
+  document.title=`${l.n}. ${l.en} · جاڤا لە سفرەوە`;
+}
+
+/* routing */
+function route(){
+  const m=(location.hash||'#/').match(/^#\/l\/(.+)$/);
+  const ok=m&&LESSONS.some(l=>l.id===m[1]);
+  COPY=[];
+  shell.classList.toggle('home',!ok);
+  if(ok){renderLesson(m[1]);renderSide(m[1]);}
+  else{renderHome();renderSide(null);document.title='Java from zero · جاڤا لە سفرەوە';}
+  updateBar();
+  document.body.classList.remove('nav-open');
+  window.scrollTo(0,0);
+}
+
+/* controls */
+function setLang(v){
+  state.lang=v;document.body.dataset.lang=v;
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v?'true':'false'));
+  save();
+}
+function setTheme(t){document.documentElement.dataset.theme=t;state.theme=t;save();}
+
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}
+  catch(e){
+    try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}
+    catch(e2){return false}
+  }
+}
+
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){
+    const ok=await copyText(COPY[+c.dataset.copy]);
+    c.innerHTML=ok?bi('Copied ✓','کۆپی کرا ✓'):bi('Copy failed','کۆپی نەکرا');
+    setTimeout(()=>{c.innerHTML=bi('Copy','لەبەرگرتنەوە')},1800);
+    return;
+  }
+  const d=e.target.closest('#doneBtn');
+  if(d){
+    const id=d.dataset.id;state.done[id]=!state.done[id];save();
+    d.className='btn '+(state.done[id]?'done':'pri');
+    d.innerHTML=state.done[id]?bi('Completed ✓','تەواو بوو ✓'):bi('Mark lesson complete','وانەکە تەواو بکە');
+    renderSide(id);updateBar();
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target.closest('input[data-lab]');
+  if(t){
+    const id=t.dataset.lab;(state.labs[id]=state.labs[id]||[])[+t.dataset.k]=t.checked;save();
+  }
+});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+$('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#menuBtn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+$('#scrim').addEventListener('click',()=>document.body.classList.remove('nav-open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('nav-open')});
+side.addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('nav-open')});
+window.addEventListener('hashchange',route);
+/* LOGIN */
+const UKEY='javacourse:user';
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let memUser=null;
+const getUser=()=>{try{return localStorage.getItem(UKEY)||memUser}catch(e){return memUser}};
+const applyAuth=()=>document.body.classList.toggle('locked',!getUser());
+
+$('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('#loginId').value.trim().toLowerCase();
+  if(!EMAIL_RE.test(v)){
+    $('#loginErr').innerHTML=bi('Please enter a valid email or Apple ID.','تکایە ئیمەیڵ یان Apple IDی دروست بنووسە.');
+    return;
+  }
+  memUser=v;
+  try{localStorage.setItem(UKEY,v)}catch(err){}
+  $('#loginErr').textContent='';
+  $('#loginId').value='';
+  applyAuth();
+  window.scrollTo(0,0);
+});
+$('#logoutBtn').addEventListener('click',()=>{
+  memUser=null;
+  try{localStorage.removeItem(UKEY)}catch(err){}
+  applyAuth();
+});
+/* boot */
+$('#logo').innerHTML=sun(28);
+setTheme(state.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+setLang(state.lang||'both');
+$('#loginLogo').innerHTML=sun(44);
+applyAuth();
+route();
+route();
+</script>
+<style>
+/* عەرەبی (.ar) و تورکی (.tu) تەنها کاتێک ئەو زمانە هەڵبژێردرێت پیشان دەدرێن */
+body:not([data-lang="ar"]) .ar{display:none!important}
+body:not([data-lang="tr"]) .tu{display:none!important}
+body[data-lang="ar"] :is(.en,.ku,.tu),body[data-lang="tr"] :is(.en,.ku,.ar){display:none!important}
+.ar{direction:rtl;text-align:right;font-family:var(--body)}
+.tu{font-family:var(--body)}
+.pair>.ar,.pair>.tu{border-top:0;padding-top:0}
+.tt .ar,.tt .tu{font-weight:600}
+.lh h1 .ar{font-family:var(--body);line-height:1.4;font-size:clamp(1.7rem,4.6vw,2.7rem)}
+.hero .ar h1{font-family:var(--body);line-height:1.4;letter-spacing:0;font-size:clamp(1.9rem,5.4vw,3.3rem)}
+h2.sec .ar{font-family:var(--body);font-size:1.1rem}
+.seg{max-width:48vw;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none}
+/* ناو لە خوارەوەی هەر وانەیەک */
+.byline{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;gap:.6rem;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--ink-2)}
+.byline svg{color:var(--sun)}
+/* موبایل */
+@media (max-width:640px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+  .top{height:auto;min-height:var(--hh);flex-wrap:wrap;padding:.45rem .6rem;row-gap:.45rem}
+  .brand{margin-inline-end:0;flex:1 1 auto}
+  .seg{order:5;flex:1 1 100%;max-width:100%;justify-content:center;overflow:visible}
+  .seg button{flex:1 1 auto;padding:.4rem .45rem;font-size:.78rem}
+  .wrap{padding:1.1rem .85rem 4rem}
+  .foot .btn{flex:1 1 100%}
+}
+</style>
+<script>
+(()=>{
+const NAME='Matin Shamal Bakr';
+
+/* ڕستەی ئینگلیزی → [عەرەبی, تورکی]. لێرە زیادی بکە بۆ وەرگێڕانی زیاتر. */
+const T={
+ 'Java from zero':['جافا من الصفر','Sıfırdan Java'],
+ 'Sign in to continue':['سجّل الدخول للمتابعة','Devam etmek için giriş yap'],
+ 'Enter your email or Apple ID.':['أدخل بريدك الإلكتروني أو Apple ID.','E-postanı veya Apple ID’ni gir.'],
+ 'Sign in':['تسجيل الدخول','Giriş yap'],
+ 'Please enter a valid email or Apple ID.':['يرجى إدخال بريد إلكتروني أو Apple ID صحيح.','Lütfen geçerli bir e-posta veya Apple ID gir.'],
+ 'Course map':['خريطة الدورة','Kurs haritası'],
+ 'Beginner':['مبتدئ','Başlangıç'],'Intermediate':['متوسط','Orta'],'Professional':['احترافي','Profesyonel'],
+ 'The idea':['الفكرة','Fikir'],'Code, line by line':['الشيفرة سطرًا بسطر','Kod, satır satır'],
+ 'Remember':['تذكّر','Unutma'],'Lab':['مختبر','Laboratuvar'],'Hint':['تلميح','İpucu'],'Solution':['الحل','Çözüm'],
+ 'Output':['المخرجات','Çıktı'],'Copy':['نسخ','Kopyala'],'Copied ✓':['تم النسخ ✓','Kopyalandı ✓'],'Copy failed':['فشل النسخ','Kopyalanamadı'],
+ 'Previous':['السابق','Önceki'],'Next lesson':['الدرس التالي','Sonraki ders'],
+ 'Mark lesson complete':['إنهاء الدرس','Dersi tamamla'],'Completed ✓':['مكتمل ✓','Tamamlandı ✓'],
+ 'Start lesson 1':['ابدأ الدرس 1','1. dersi başlat'],'Where to go next':['إلى أين بعد ذلك؟','Sırada ne var?'],
+ 'Learn Java from zero, one line at a time.':['تعلّم جافا من الصفر، سطرًا بسطر.','Java’yı sıfırdan öğren, satır satır.'],
+ 'Try it yourself first. Open the hint only if you are stuck, and compare with the solution at the end.':['جرّب بنفسك أولًا. افتح التلميح فقط إذا علقت، ثم قارن بالحل في النهاية.','Önce kendin dene. Takılırsan ipucuna bak, sonunda çözümle karşılaştır.'],
+ /* ناوی وانەکان */
+ 'Your first program':['برنامجك الأول','İlk programın'],
+ 'Variables and data types':['المتغيرات وأنواع البيانات','Değişkenler ve veri türleri'],
+ 'Operators':['العوامل (Operators)','Operatörler'],
+ 'Reading user input':['قراءة مدخلات المستخدم','Kullanıcı girdisini okuma'],
+ 'Making decisions: if and switch':['اتخاذ القرارات: if و switch','Karar verme: if ve switch'],
+ 'Loops: repeating work':['الحلقات: تكرار العمل','Döngüler: işi tekrarlamak'],
+ 'Arrays':['المصفوفات (Arrays)','Diziler (Arrays)'],
+ 'Working with Strings':['التعامل مع النصوص (String)','String’lerle çalışmak'],
+ 'Methods: reusable code':['الدوال: شيفرة قابلة لإعادة الاستخدام','Metotlar: yeniden kullanılabilir kod'],
+ 'Classes and objects':['الأصناف والكائنات','Sınıflar ve nesneler'],
+ 'Inheritance, polymorphism and interfaces':['الوراثة وتعدد الأشكال والواجهات','Kalıtım, çok biçimlilik ve arayüzler'],
+ 'Handling errors with exceptions':['معالجة الأخطاء بالاستثناءات','İstisnalarla hata yönetimi'],
+ 'Collections: ArrayList and HashMap':['المجموعات: ArrayList و HashMap','Koleksiyonlar: ArrayList ve HashMap'],
+ 'Lambdas and Streams':['Lambda و Stream','Lambda ve Stream'],
+ 'Final project: Student Manager':['المشروع النهائي: مدير الطلاب','Final projesi: Öğrenci Yöneticisi']
+};
+const RX=[
+ [/^Lesson (\d+) of (\d+)$/,m=>[`الدرس ${m[1]} من ${m[2]}`,`Ders ${m[1]} / ${m[2]}`]],
+ [/^(\d+) min$/,m=>[`${m[1]} دقيقة`,`${m[1]} dk`]],
+ [/^Example (\d+): (.+)$/,m=>{const t=find(m[2])||[m[2],m[2]];return[`مثال ${m[1]}: ${t[0]}`,`Örnek ${m[1]}: ${t[1]}`]}],
+ [/^Continue: (.+)$/,m=>{const t=find(m[1])||[m[1],m[1]];return[`تابع: ${t[0]}`,`Devam et: ${t[1]}`]}],
+ [/^(\d+) lessons take you from/,m=>[`${m[1]} درسًا تنقلك من أول برنامج (Hello, World!) إلى lambda و stream. كل سطر شيفرة مشروح، وكل درس ينتهي بمختبر تجرّبه بنفسك.`,`${m[1]} ders seni ilk programdan (Hello, World!) lambda ve stream’e taşır. Her kod satırı açıklanır ve her ders kendin deneyebileceğin bir laboratuvarla biter.`]]
+];
+function find(s){
+  s=s.trim().replace(/\s+/g,' ');
+  if(T[s])return T[s];
+  for(const [r,f] of RX){const m=s.match(r);if(m)return f(m)}
+  return null;
+}
+function dec(root){
+  root.querySelectorAll('.en:not([data-x])').forEach(en=>{
+    en.dataset.x='1';
+    const t=find(en.textContent);
+    const mk=(cls,lang,i)=>{
+      const c=en.cloneNode(true);
+      c.classList.remove('en');c.classList.add(cls);c.dataset.x='1';c.setAttribute('lang',lang);
+      if(cls==='ar')c.setAttribute('dir','rtl');
+      if(t)c.textContent=t[i];
+      else c.querySelectorAll('h1,p').forEach(e=>{const u=find(e.textContent);if(u)e.textContent=u[i]});
+      return c;
+    };
+    en.after(mk('ar','ar',0),mk('tu','tr',1));
+  });
+}
+function extras(){
+  const seg=document.querySelector('.seg');
+  if(seg&&!seg.querySelector('[data-l="ar"]')){
+    [['ar','العربية'],['tr','Türkçe']].forEach(([l,txt])=>{
+      const b=document.createElement('button');
+      b.type='button';b.dataset.l=l;b.textContent=txt;
+      b.setAttribute('aria-pressed',document.body.dataset.lang===l?'true':'false');
+      b.addEventListener('click',()=>setLang(l));
+      seg.appendChild(b);
+    });
+  }
+  const art=document.querySelector('main article.wrap');
+  if(art&&!art.querySelector('.byline')){
+    const f=document.createElement('footer');
+    f.className='byline';
+    f.innerHTML=sun(18)+'<span>'+NAME+'</span>';
+    art.appendChild(f);
+  }
+}
+const run=()=>{dec(document.body);extras()};
+const mo=new MutationObserver(()=>{mo.disconnect();run();mo.observe(document.body,{childList:true,subtree:true})});
+run();
+mo.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
